@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sellora</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="description" content="Sellora — AI tools for small businesses">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F2; --surface:#FFFFFF; --surface2:#F4EFE6;
+  --ink:#101418; --muted:#5D6878; --line:#E7DFD1;
+  --teal:#0066E6; --teal-soft:#E1EDFC; --coral:#0284C7; --coral-soft:#E0F2FE;
+  --blue:#0B2A5B; --blue-soft:#E6EBF5; --shadow:0 14px 36px rgba(27,39,56,.08);
+  --frame:#1B2738; --screen:#F1EBDF;
+}
+html[data-theme="dark"]{
+  --bg:#0A0F16; --surface:#121A26; --surface2:#1A2636;
+  --ink:#F3EFE7; --muted:#A9B3C0; --line:#2E3B4C;
+  --teal:#38BDF8; --teal-soft:#0C2A44; --coral:#60A5FA; --coral-soft:#16283F;
+  --blue:#93C5FD; --blue-soft:#1B2A44; --shadow:0 14px 36px rgba(0,0,0,.32);
+  --frame:#0B1119; --screen:#1E2A39;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);transition:background .35s ease,color .35s ease}
+html[lang="ar"] body{font-family:'Almarai',sans-serif}
+html[lang="en"] body{font-family:'Space Grotesk',sans-serif}
+.wrap{padding:26px 6.5% 52px}
+
+/* ---------- header: logo | nav centered | actions ---------- */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;min-height:52px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:46px;height:46px;border-radius:12px;object-fit:cover;display:block}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:700;line-height:1.15}
+.tag{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap}
+nav{position:absolute;left:0;right:0;top:15px;text-align:center;white-space:nowrap;font-size:15px;font-weight:700;color:var(--muted)}
+nav a{color:inherit;text-decoration:none;margin:0 13px}
+nav a:hover{color:var(--teal)}
+.actions{display:flex;gap:10px;align-items:center}
+.btn,.toggle,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;
+  height:46px;padding:0 20px;border-radius:11px;font:inherit;font-size:15px;font-weight:800;
+  cursor:pointer;flex:none;transition:all .25s ease;line-height:1}
+.toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700}
+.toggle:hover{border-color:var(--teal);color:var(--teal)}
+.btn{background:var(--teal);color:#fff;border:1px solid var(--teal)}
+html[data-theme="dark"] .btn{color:#04121F}
+.btn:hover{filter:brightness(1.08)}
+.btn-ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ---------- hero: centered, symmetric ---------- */
+.hero{text-align:center;margin-top:58px}
+h1{font-size:48px;font-weight:800;line-height:1.4;letter-spacing:-.5px;padding:0 13%}
+html[lang="en"] h1{line-height:1.2}
+h1 .accent{color:var(--teal)}
+.lead{color:var(--muted);font-size:17px;line-height:1.9;margin-top:18px;padding:0 19%}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:30px}
+.cta .btn,.cta .btn-ghost{width:230px;height:52px;font-size:16px}
+.note{color:var(--muted);font-size:13.5px;margin-top:16px;text-align:center}
+
+/* ---------- dashboard panel ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;
+  box-shadow:var(--shadow);margin:44px 12% 0;text-align:start}
+.panel-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.panel-top b{font-size:18px}
+.plan{background:var(--teal-soft);color:var(--teal);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;height:30px}
+.credits{display:flex;justify-content:space-between;align-items:center;margin:18px 0 9px;font-size:14px}
+.credits span{color:var(--muted)}
+.bar{height:9px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar i{display:block;width:70%;height:100%;background:var(--teal);border-radius:999px}
+.row{display:flex;align-items:center;gap:14px;
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.row>div:nth-child(2){flex:1}
+.row b{font-size:15.5px;display:block;line-height:1.4}
+.row small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.6}
+.pts{color:var(--teal);font-weight:800;font-size:13.5px;white-space:nowrap;text-align:center}
+.icon{width:44px;height:44px;border-radius:12px;flex:none;text-align:center;padding-top:11px}
+.icon svg{width:22px;height:22px;display:block;margin:0 auto}
+.icon.teal{background:var(--teal-soft);color:var(--teal)}
+.icon.coral{background:var(--coral-soft);color:var(--coral)}
+.icon.blue{background:var(--blue-soft);color:var(--blue)}
+
+/* ---------- sections ---------- */
+.section{margin-top:66px}
+.section h2{font-size:30px;font-weight:800;text-align:center;line-height:1.4}
+.section .sub{color:var(--muted);font-size:15.5px;margin-top:8px;line-height:1.8;text-align:center;padding:0 20%}
+.cards{display:flex;gap:16px;margin-top:28px}
+.card{flex:1}
+.card{direction:ltr;background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:26px 22px;
+  text-align:center}
+.card .icon{width:52px;height:52px;border-radius:14px;margin:0 auto 16px;padding-top:13px}
+.card .icon svg{width:26px;height:26px;margin:0 auto}
+.card b{font-size:17px;line-height:1.5}
+.card p{color:var(--muted);font-size:14px;line-height:1.85;margin-top:8px}
+
+/* ---------- video section: desktop + phone shapes, equal height ---------- */
+.video-row{text-align:center;margin-top:32px}
+.device{text-align:center;display:inline-block;vertical-align:top;margin:0 22px}
+.frame{background:var(--frame);border-radius:16px;padding:10px;box-shadow:var(--shadow);display:inline-block;text-align:center}
+.frame .screen{direction:ltr;background:var(--screen);border-radius:9px;height:100%;position:relative;overflow:hidden;text-align:center;padding-top:92px}
+.frame-desktop{width:620px;height:368px}
+.frame-phone{width:196px;height:368px;border-radius:30px;padding:9px}
+.frame-phone .screen{border-radius:22px}
+.browser-bar{position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;gap:7px;
+  padding:0 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block;flex:none}
+.browser-bar .addr{flex:1;height:20px;border-radius:6px;background:var(--surface2);margin-inline-start:8px}
+.notch{position:absolute;top:9px;left:50%;margin-left:-32px;width:64px;height:16px;border-radius:999px;background:var(--frame)}
+.play{width:66px;height:66px;border-radius:50%;background:var(--teal);position:relative;left:50%;margin-left:-33px;text-align:center;padding-top:20px}
+.play svg{width:26px;height:26px;display:block;margin:0 auto}
+html[dir="rtl"] .play svg{transform:scaleX(-1)}
+.screen .vtitle{font-weight:800;font-size:17px;line-height:1.5;padding:0 18px;text-align:center;margin-top:16px}
+.frame-phone .vtitle{font-size:14.5px}
+.screen .vdur{color:var(--muted);font-size:13px;font-weight:700;margin-top:8px}
+.device figcaption{margin-top:14px;font-weight:800;font-size:15px;text-align:center}
+
+/* ---------- pricing ---------- */
+.pricing{display:flex;gap:16px;margin-top:28px;align-items:stretch}
+.price-card{flex:1}
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:26px 24px;
+  text-align:center}
+.price-card.featured{border:2px solid var(--teal)}
+.price-card h3{font-size:18px}
+.price{font-size:34px;font-weight:800;margin-top:14px;min-height:52px;line-height:52px;text-align:center}
+.price small{font-size:14px;color:var(--muted);font-weight:400;white-space:nowrap;margin-inline-start:7px}
+.price-card ul{list-style:none;margin-top:14px;color:var(--muted);font-size:14.5px;line-height:2.05;text-align:center}
+.price-card .btn,.price-card .btn-ghost{width:100%}
+.price-card .spacer{height:22px}
+footer{margin-top:66px;padding-top:24px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;line-height:2}
+footer .brand{font-size:14px;color:var(--ink)}
+.fade{animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media(max-width:1024px){nav{display:none}}
+@media(max-width:860px){
+  .wrap{padding:20px 18px 44px}
+  header{display:block}
+  .logo{display:block;text-align:center}
+  .logo img{margin:0 auto 8px}
+  .logo img{width:52px;height:52px}
+  nav{display:none}
+  .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:18px}
+  .actions .btn,.actions .toggle{width:100%;padding:0 6px;font-size:13.5px}
+  .hero{margin-top:38px}
+  h1{font-size:33px}
+  .lead{font-size:15.5px}
+  .cta{display:block;text-align:center}
+  .cta .btn,.cta .btn-ghost{display:flex;width:100%;max-width:340px;margin:0 auto 12px}
+  .panel{padding:18px;margin:36px 0 0}
+  h1{padding:0}
+  .lead{padding:0 4%}
+  .section .sub{padding:0 4%}
+  .row{gap:11px;padding:12px}
+  .icon{width:40px;height:40px}
+  .icon{padding-top:9px}
+  .card .icon{padding-top:13px}
+  .pts{font-size:12.5px}
+  .section{margin-top:50px}
+  .section h2{font-size:25px}
+  .cards,.pricing{flex-direction:column}
+  .video-row{text-align:center}
+  .device{display:block;margin:0 auto 34px}
+  .frame-desktop{width:100%;max-width:354px;height:212px}
+  .frame-desktop .screen{padding-top:38px}
+  .frame-phone .screen{padding-top:92px}
+  .frame-phone{width:196px;height:368px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const VIEWS = {"ar-light": "\n  <header>\n    <div class=\"logo\"><img src=\"sellora-logo.jpg\" alt=\"\"><div><div class=\"brand\">Sellora</div><div class=\"tag\">أدوات ذكاء اصطناعي للأعمال</div></div></div>\n    <nav><a href=\"#\">الأدوات</a><a href=\"#\">الفيديو</a><a href=\"#\">الباقات</a></nav>\n    <div class=\"actions\">\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleLang();return false\">الإنجليزية</a>\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleTheme();return false\">الداكن</a>\n      <a href=\"#\" class=\"btn\">ابدأ مجانًا</a>\n    </div>\n  </header>\n  <section class=\"hero fade\">\n    <h1>ابنِ مشروعك وسوّقه <span class=\"accent\">بأدوات ذكاء اصطناعي</span> جاهزة</h1>\n    <p class=\"lead\">هوية ومحتوى وإعلانات وخطة تسويق في مكان واحد، بلغة عربية مفهومة وتجربة سريعة على التليفون واللابتوب.</p>\n    <div class=\"cta\"><a href=\"#\" class=\"btn\">ابدأ التجربة المجانية</a><a href=\"#\" class=\"btn-ghost\">شوف الباقات</a></div>\n    <div class=\"note\">تجربة مجانية محدودة · الدفع بفودافون كاش وإنستاباي</div>\n    <div class=\"panel\">\n      <div class=\"panel-top\"><b>لوحة المشترك</b><span class=\"plan\">باقة الاحتراف</span></div>\n      <div class=\"credits\"><span>النقاط المتبقية</span><b>٤٢٠ من ٦٠٠</b></div>\n      <div class=\"bar\"><i></i></div>\n      <div class=\"row\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0066E6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z\"/><circle cx=\"7\" cy=\"7\" r=\"1.6\" fill=\"#0066E6\" stroke=\"none\"/></svg></div><div><b>ابتكار اسم البراند</b><small>أسماء مقترحة مع سبب الاختيار</small></div><span class=\"pts\">٢٥ نقطة</span></div><div class=\"row\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z\"/></svg></div><div><b>كاتب الكابشن</b><small>كابشن جاهز للنشر على السوشيال</small></div><span class=\"pts\">١٠ نقاط</span></div><div class=\"row\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B2A5B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg></div><div><b>خطة التسويق</b><small>خطة حملة كاملة لمشروعك</small></div><span class=\"pts\">٣٥ نقطة</span></div>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>أدوات جاهزة لشغلك اليومي</h2><p class=\"sub\">كل أداة بتطلع نتيجة تقدر تستخدمها على طول، من غير ما تلف بين مواقع كتير.</p>\n    <div class=\"cards\"><div class=\"card\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0066E6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/></svg></div><b>الهوية والتحليل</b><p>نيش واسم براند وألوان متناسقة من أول خطوة.</p></div><div class=\"card\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5Z\"/></svg></div><b>محتوى يبيع</b><p>سكريبت وكابشن وصفحة هبوط جاهزة للنشر.</p></div><div class=\"card\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B2A5B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 14-5v12L3 13v-2Z\"/><path d=\"M7 13v5a2 2 0 0 0 4 0v-3.5\"/></svg></div><b>تسويق وإعلانات</b><p>خطة حملة وأفكار إعلانات قابلة للتنفيذ.</p></div></div>\n  </section>\n  <section class=\"section\">\n    <h2>شاهد كيف تعمل المنصة</h2><p class=\"sub\">شرح قصير يوضح الأدوات والاشتراك خطوة بخطوة، على اللابتوب والتليفون.</p>\n    <div class=\"video-row\">\n      <figure class=\"device\">\n        <div class=\"frame frame-desktop\"><div class=\"screen\">\n          <div class=\"browser-bar\"><i></i><i></i><i></i><span class=\"addr\"></span></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">جولة سريعة داخل المنصة</div>\n          <div class=\"vdur\">المدة ٢:٣٠</div>\n        </div></div>\n        <figcaption>على اللابتوب</figcaption>\n      </figure>\n      <figure class=\"device\">\n        <div class=\"frame frame-phone\"><div class=\"screen\">\n          <div class=\"notch\"></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">جولة سريعة داخل المنصة</div>\n          <div class=\"vdur\">المدة ٢:٣٠</div>\n        </div></div>\n        <figcaption>على التليفون</figcaption>\n      </figure>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>الباقات</h2><p class=\"sub\">اشترك بالشهر، وفعّل حسابك بعد تأكيد الدفع.</p>\n    <div class=\"pricing\"><div class=\"price-card\"><h3>البداية</h3><div class=\"price\">٣٥٠<small>جنيه / شهر</small></div><ul><li>نقاط شهرية للتجربة والبدء</li><li>أدوات الهوية والمحتوى</li><li>دعم عبر واتساب</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">اختار الباقة</a></div><div class=\"price-card featured\"><h3>الاحتراف</h3><div class=\"price\">٧٥٠<small>جنيه / شهر</small></div><ul><li>نقاط أكثر لكل الأدوات</li><li>خطة تسويق كاملة</li><li>أولوية في الدعم</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn\">اختار الباقة</a></div><div class=\"price-card\"><h3>النمو</h3><div class=\"price\">حسب الاتفاق</div><ul><li>للشركات والفرق</li><li>حدود نقاط أوسع</li><li>متابعة مخصصة</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">اختار الباقة</a></div></div>\n  </section>\n  <footer><div><span class=\"brand\">Sellora</span> — أدوات ذكاء اصطناعي لأصحاب المشاريع والمتاجر</div><div>الدفع بفودافون كاش وإنستاباي داخل مصر</div></footer>", "ar-dark": "\n  <header>\n    <div class=\"logo\"><img src=\"sellora-logo.jpg\" alt=\"\"><div><div class=\"brand\">Sellora</div><div class=\"tag\">أدوات ذكاء اصطناعي للأعمال</div></div></div>\n    <nav><a href=\"#\">الأدوات</a><a href=\"#\">الفيديو</a><a href=\"#\">الباقات</a></nav>\n    <div class=\"actions\">\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleLang();return false\">الإنجليزية</a>\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleTheme();return false\">الفاتح</a>\n      <a href=\"#\" class=\"btn\">ابدأ مجانًا</a>\n    </div>\n  </header>\n  <section class=\"hero fade\">\n    <h1>ابنِ مشروعك وسوّقه <span class=\"accent\">بأدوات ذكاء اصطناعي</span> جاهزة</h1>\n    <p class=\"lead\">هوية ومحتوى وإعلانات وخطة تسويق في مكان واحد، بلغة عربية مفهومة وتجربة سريعة على التليفون واللابتوب.</p>\n    <div class=\"cta\"><a href=\"#\" class=\"btn\">ابدأ التجربة المجانية</a><a href=\"#\" class=\"btn-ghost\">شوف الباقات</a></div>\n    <div class=\"note\">تجربة مجانية محدودة · الدفع بفودافون كاش وإنستاباي</div>\n    <div class=\"panel\">\n      <div class=\"panel-top\"><b>لوحة المشترك</b><span class=\"plan\">باقة الاحتراف</span></div>\n      <div class=\"credits\"><span>النقاط المتبقية</span><b>٤٢٠ من ٦٠٠</b></div>\n      <div class=\"bar\"><i></i></div>\n      <div class=\"row\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z\"/><circle cx=\"7\" cy=\"7\" r=\"1.6\" fill=\"#38BDF8\" stroke=\"none\"/></svg></div><div><b>ابتكار اسم البراند</b><small>أسماء مقترحة مع سبب الاختيار</small></div><span class=\"pts\">٢٥ نقطة</span></div><div class=\"row\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#60A5FA\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z\"/></svg></div><div><b>كاتب الكابشن</b><small>كابشن جاهز للنشر على السوشيال</small></div><span class=\"pts\">١٠ نقاط</span></div><div class=\"row\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#93C5FD\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg></div><div><b>خطة التسويق</b><small>خطة حملة كاملة لمشروعك</small></div><span class=\"pts\">٣٥ نقطة</span></div>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>أدوات جاهزة لشغلك اليومي</h2><p class=\"sub\">كل أداة بتطلع نتيجة تقدر تستخدمها على طول، من غير ما تلف بين مواقع كتير.</p>\n    <div class=\"cards\"><div class=\"card\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/></svg></div><b>الهوية والتحليل</b><p>نيش واسم براند وألوان متناسقة من أول خطوة.</p></div><div class=\"card\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#60A5FA\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5Z\"/></svg></div><b>محتوى يبيع</b><p>سكريبت وكابشن وصفحة هبوط جاهزة للنشر.</p></div><div class=\"card\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#93C5FD\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 14-5v12L3 13v-2Z\"/><path d=\"M7 13v5a2 2 0 0 0 4 0v-3.5\"/></svg></div><b>تسويق وإعلانات</b><p>خطة حملة وأفكار إعلانات قابلة للتنفيذ.</p></div></div>\n  </section>\n  <section class=\"section\">\n    <h2>شاهد كيف تعمل المنصة</h2><p class=\"sub\">شرح قصير يوضح الأدوات والاشتراك خطوة بخطوة، على اللابتوب والتليفون.</p>\n    <div class=\"video-row\">\n      <figure class=\"device\">\n        <div class=\"frame frame-desktop\"><div class=\"screen\">\n          <div class=\"browser-bar\"><i></i><i></i><i></i><span class=\"addr\"></span></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">جولة سريعة داخل المنصة</div>\n          <div class=\"vdur\">المدة ٢:٣٠</div>\n        </div></div>\n        <figcaption>على اللابتوب</figcaption>\n      </figure>\n      <figure class=\"device\">\n        <div class=\"frame frame-phone\"><div class=\"screen\">\n          <div class=\"notch\"></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">جولة سريعة داخل المنصة</div>\n          <div class=\"vdur\">المدة ٢:٣٠</div>\n        </div></div>\n        <figcaption>على التليفون</figcaption>\n      </figure>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>الباقات</h2><p class=\"sub\">اشترك بالشهر، وفعّل حسابك بعد تأكيد الدفع.</p>\n    <div class=\"pricing\"><div class=\"price-card\"><h3>البداية</h3><div class=\"price\">٣٥٠<small>جنيه / شهر</small></div><ul><li>نقاط شهرية للتجربة والبدء</li><li>أدوات الهوية والمحتوى</li><li>دعم عبر واتساب</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">اختار الباقة</a></div><div class=\"price-card featured\"><h3>الاحتراف</h3><div class=\"price\">٧٥٠<small>جنيه / شهر</small></div><ul><li>نقاط أكثر لكل الأدوات</li><li>خطة تسويق كاملة</li><li>أولوية في الدعم</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn\">اختار الباقة</a></div><div class=\"price-card\"><h3>النمو</h3><div class=\"price\">حسب الاتفاق</div><ul><li>للشركات والفرق</li><li>حدود نقاط أوسع</li><li>متابعة مخصصة</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">اختار الباقة</a></div></div>\n  </section>\n  <footer><div><span class=\"brand\">Sellora</span> — أدوات ذكاء اصطناعي لأصحاب المشاريع والمتاجر</div><div>الدفع بفودافون كاش وإنستاباي داخل مصر</div></footer>", "en-light": "\n  <header>\n    <div class=\"logo\"><img src=\"sellora-logo.jpg\" alt=\"\"><div><div class=\"brand\">Sellora</div><div class=\"tag\">AI tools for business</div></div></div>\n    <nav><a href=\"#\">Tools</a><a href=\"#\">Video</a><a href=\"#\">Pricing</a></nav>\n    <div class=\"actions\">\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleLang();return false\">Arabic</a>\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleTheme();return false\">Dark</a>\n      <a href=\"#\" class=\"btn\">Start free</a>\n    </div>\n  </header>\n  <section class=\"hero fade\">\n    <h1>Build and market your business <span class=\"accent\">in one place</span></h1>\n    <p class=\"lead\">Identity, content, ads and a marketing plan in one place, in plain language and a fast experience on phone and laptop.</p>\n    <div class=\"cta\"><a href=\"#\" class=\"btn\">Start the free trial</a><a href=\"#\" class=\"btn-ghost\">See pricing</a></div>\n    <div class=\"note\">Limited free trial · Pay with Vodafone Cash and InstaPay</div>\n    <div class=\"panel\">\n      <div class=\"panel-top\"><b>Subscriber dashboard</b><span class=\"plan\">Pro plan</span></div>\n      <div class=\"credits\"><span>Credits left</span><b>420 of 600</b></div>\n      <div class=\"bar\"><i></i></div>\n      <div class=\"row\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0066E6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z\"/><circle cx=\"7\" cy=\"7\" r=\"1.6\" fill=\"#0066E6\" stroke=\"none\"/></svg></div><div><b>Brand name ideas</b><small>Name options with the reason behind each</small></div><span class=\"pts\">25 credits</span></div><div class=\"row\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z\"/></svg></div><div><b>Caption writer</b><small>Captions ready to post on social</small></div><span class=\"pts\">10 credits</span></div><div class=\"row\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B2A5B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg></div><div><b>Marketing plan</b><small>A full campaign plan for your project</small></div><span class=\"pts\">35 credits</span></div>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>Tools ready for your daily work</h2><p class=\"sub\">Every tool gives you a result you can use right away, without jumping between sites.</p>\n    <div class=\"cards\"><div class=\"card\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0066E6\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/></svg></div><b>Identity and analysis</b><p>Niche, brand name and matching colors from step one.</p></div><div class=\"card\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5Z\"/></svg></div><b>Content that sells</b><p>Scripts, captions and a landing page ready to publish.</p></div><div class=\"card\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#0B2A5B\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 14-5v12L3 13v-2Z\"/><path d=\"M7 13v5a2 2 0 0 0 4 0v-3.5\"/></svg></div><b>Marketing and ads</b><p>A campaign plan and ad ideas you can run.</p></div></div>\n  </section>\n  <section class=\"section\">\n    <h2>Watch how it works</h2><p class=\"sub\">A short walkthrough of the tools and subscribing, step by step, on laptop and phone.</p>\n    <div class=\"video-row\">\n      <figure class=\"device\">\n        <div class=\"frame frame-desktop\"><div class=\"screen\">\n          <div class=\"browser-bar\"><i></i><i></i><i></i><span class=\"addr\"></span></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">A quick tour inside the platform</div>\n          <div class=\"vdur\">2:30 long</div>\n        </div></div>\n        <figcaption>On laptop</figcaption>\n      </figure>\n      <figure class=\"device\">\n        <div class=\"frame frame-phone\"><div class=\"screen\">\n          <div class=\"notch\"></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">A quick tour inside the platform</div>\n          <div class=\"vdur\">2:30 long</div>\n        </div></div>\n        <figcaption>On phone</figcaption>\n      </figure>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>Pricing</h2><p class=\"sub\">Subscribe monthly, and your account activates after payment is confirmed.</p>\n    <div class=\"pricing\"><div class=\"price-card\"><h3>Starter</h3><div class=\"price\">350<small>EGP / month</small></div><ul><li>Monthly credits to start</li><li>Identity and content tools</li><li>WhatsApp support</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">Choose plan</a></div><div class=\"price-card featured\"><h3>Pro</h3><div class=\"price\">750<small>EGP / month</small></div><ul><li>More credits for every tool</li><li>Full marketing plan</li><li>Priority support</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn\">Choose plan</a></div><div class=\"price-card\"><h3>Growth</h3><div class=\"price\">By agreement</div><ul><li>For companies and teams</li><li>Higher credit limits</li><li>Dedicated follow-up</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">Choose plan</a></div></div>\n  </section>\n  <footer><div><span class=\"brand\">Sellora</span> — AI tools for project and store owners</div><div>Pay with Vodafone Cash and InstaPay in Egypt</div></footer>", "en-dark": "\n  <header>\n    <div class=\"logo\"><img src=\"sellora-logo.jpg\" alt=\"\"><div><div class=\"brand\">Sellora</div><div class=\"tag\">AI tools for business</div></div></div>\n    <nav><a href=\"#\">Tools</a><a href=\"#\">Video</a><a href=\"#\">Pricing</a></nav>\n    <div class=\"actions\">\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleLang();return false\">Arabic</a>\n      <a href=\"#\" class=\"toggle\" onclick=\"toggleTheme();return false\">Light</a>\n      <a href=\"#\" class=\"btn\">Start free</a>\n    </div>\n  </header>\n  <section class=\"hero fade\">\n    <h1>Build and market your business <span class=\"accent\">in one place</span></h1>\n    <p class=\"lead\">Identity, content, ads and a marketing plan in one place, in plain language and a fast experience on phone and laptop.</p>\n    <div class=\"cta\"><a href=\"#\" class=\"btn\">Start the free trial</a><a href=\"#\" class=\"btn-ghost\">See pricing</a></div>\n    <div class=\"note\">Limited free trial · Pay with Vodafone Cash and InstaPay</div>\n    <div class=\"panel\">\n      <div class=\"panel-top\"><b>Subscriber dashboard</b><span class=\"plan\">Pro plan</span></div>\n      <div class=\"credits\"><span>Credits left</span><b>420 of 600</b></div>\n      <div class=\"bar\"><i></i></div>\n      <div class=\"row\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2H2v10l9.3 9.3a1 1 0 0 0 1.4 0l8.6-8.6a1 1 0 0 0 0-1.4Z\"/><circle cx=\"7\" cy=\"7\" r=\"1.6\" fill=\"#38BDF8\" stroke=\"none\"/></svg></div><div><b>Brand name ideas</b><small>Name options with the reason behind each</small></div><span class=\"pts\">25 credits</span></div><div class=\"row\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#60A5FA\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z\"/></svg></div><div><b>Caption writer</b><small>Captions ready to post on social</small></div><span class=\"pts\">10 credits</span></div><div class=\"row\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#93C5FD\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/></svg></div><div><b>Marketing plan</b><small>A full campaign plan for your project</small></div><span class=\"pts\">35 credits</span></div>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>Tools ready for your daily work</h2><p class=\"sub\">Every tool gives you a result you can use right away, without jumping between sites.</p>\n    <div class=\"cards\"><div class=\"card\"><div class=\"icon teal\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5Z\"/></svg></div><b>Identity and analysis</b><p>Niche, brand name and matching colors from step one.</p></div><div class=\"card\"><div class=\"icon coral\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#60A5FA\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5Z\"/></svg></div><b>Content that sells</b><p>Scripts, captions and a landing page ready to publish.</p></div><div class=\"card\"><div class=\"icon blue\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#93C5FD\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 11 14-5v12L3 13v-2Z\"/><path d=\"M7 13v5a2 2 0 0 0 4 0v-3.5\"/></svg></div><b>Marketing and ads</b><p>A campaign plan and ad ideas you can run.</p></div></div>\n  </section>\n  <section class=\"section\">\n    <h2>Watch how it works</h2><p class=\"sub\">A short walkthrough of the tools and subscribing, step by step, on laptop and phone.</p>\n    <div class=\"video-row\">\n      <figure class=\"device\">\n        <div class=\"frame frame-desktop\"><div class=\"screen\">\n          <div class=\"browser-bar\"><i></i><i></i><i></i><span class=\"addr\"></span></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">A quick tour inside the platform</div>\n          <div class=\"vdur\">2:30 long</div>\n        </div></div>\n        <figcaption>On laptop</figcaption>\n      </figure>\n      <figure class=\"device\">\n        <div class=\"frame frame-phone\"><div class=\"screen\">\n          <div class=\"notch\"></div>\n          <div class=\"play\"><svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg></div>\n          <div class=\"vtitle\">A quick tour inside the platform</div>\n          <div class=\"vdur\">2:30 long</div>\n        </div></div>\n        <figcaption>On phone</figcaption>\n      </figure>\n    </div>\n  </section>\n  <section class=\"section\">\n    <h2>Pricing</h2><p class=\"sub\">Subscribe monthly, and your account activates after payment is confirmed.</p>\n    <div class=\"pricing\"><div class=\"price-card\"><h3>Starter</h3><div class=\"price\">350<small>EGP / month</small></div><ul><li>Monthly credits to start</li><li>Identity and content tools</li><li>WhatsApp support</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">Choose plan</a></div><div class=\"price-card featured\"><h3>Pro</h3><div class=\"price\">750<small>EGP / month</small></div><ul><li>More credits for every tool</li><li>Full marketing plan</li><li>Priority support</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn\">Choose plan</a></div><div class=\"price-card\"><h3>Growth</h3><div class=\"price\">By agreement</div><ul><li>For companies and teams</li><li>Higher credit limits</li><li>Dedicated follow-up</li></ul><div class=\"spacer\"></div><a href=\"#\" class=\"btn-ghost\">Choose plan</a></div></div>\n  </section>\n  <footer><div><span class=\"brand\">Sellora</span> — AI tools for project and store owners</div><div>Pay with Vodafone Cash and InstaPay in Egypt</div></footer>"};
+let lang='ar', theme='light';
+const q=new URLSearchParams(location.search);
+if(q.get('lang')==='en') lang='en';
+if(q.get('theme')==='dark') theme='dark';
+function render(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+  document.documentElement.dataset.theme=theme;
+  document.getElementById('app').innerHTML=VIEWS[lang+'-'+theme];
+}
+function toggleLang(){lang=lang==='ar'?'en':'ar';render();}
+function toggleTheme(){theme=theme==='light'?'dark':'light';render();}
+render();
+</script>
+</body>
+</html>
