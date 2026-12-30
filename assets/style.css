@@ -187,9 +187,9 @@ input,select,textarea{min-width:0}
 .acc-stats{grid-template-columns:repeat(3,1fr)}
 @media(max-width:700px){footer b,footer li a{white-space:normal;overflow-wrap:break-word}input,select,textarea{font-size:16px}.hgrid{flex-wrap:wrap}}
 
-.wa-float{position:fixed;bottom:22px;inset-inline-start:18px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.wa-float svg{width:24px;height:24px;fill:#fff;flex:none}
+.wa-float{position:fixed;bottom:22px;inset-inline-start:18px;z-index:60;display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;background:#25D366;color:#fff;border-radius:50%;box-shadow:0 12px 30px rgba(0,0,0,.25);text-decoration:none}
+.wa-float svg{width:30px;height:30px;fill:#fff;flex:none}
 .wa-float:hover{filter:brightness(1.05)}
 .receipt-img{max-width:100%;max-height:320px;border-radius:14px;border:1px solid var(--line);margin-top:10px;object-fit:contain}
 .receipt-thumb{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}
-@media(max-width:900px){.wa-float{bottom:86px;padding:11px 15px;font-size:14px}}
+@media(max-width:900px){.wa-float{bottom:86px;width:52px;height:52px}}
