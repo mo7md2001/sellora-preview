@@ -1,11 +1,12 @@
-<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=8"></head>
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Admin — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=9"></head>
 <body><div id="hdr"></div><main><div class="wrap">
-<h1 data-t="adminEntry"></h1><p class="sub" data-t="adminLoginNote"></p>
+<h1 data-t="adminEntry"></h1><p class="sub" id="admNote"></p>
 <div class="form">
 <div class="msg" id="m"></div>
 <label data-t="username"></label><input id="admUser" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false">
-<label data-t="pass"></label><input id="admPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLoginSubmit()">
-<button class="btn" onclick="adminLoginSubmit()" data-t="adminEnter"></button>
-<p class="note" data-t="adminLoginDemo"></p>
+<label data-t="pass"></label><span class="pw-wrap"><input id="admPass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')adminLoginSubmit()"><button type="button" class="pw-eye" aria-label="Show password" onclick="togglePass('admPass',this)">👁</button></span>
+<div id="admConfirmWrap" style="display:none"><label data-t="confirmPassShort"></label><span class="pw-wrap"><input id="admConfirm" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')adminLoginSubmit()"><button type="button" class="pw-eye" aria-label="Show password" onclick="togglePass('admConfirm',this)">👁</button></span></div>
+<button class="btn" id="admBtn" onclick="adminLoginSubmit()"></button>
+<p class="note" id="admDemo"></p>
 </div>
-</div></main><div id="ftr"></div><script src="assets/app.js?v=7"></script><script>initAdminLogin();</script></body></html>
+</div></main><div id="ftr"></div><script src="assets/app.js?v=8"></script><script>initAdminLogin();</script></body></html>
