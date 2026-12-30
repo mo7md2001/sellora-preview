@@ -122,18 +122,21 @@ function header(active){
  </div></div></header>`;
 }
 function waDigits(v){let d=String(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(/^01\d{9}$/.test(d))d='20'+d.slice(1);return d;}
-function whatsappButton(){const d=waDigits(S.supportWhatsapp);if(d.length<10||d.length>15)return '';return `<a class="wa-float" href="https://wa.me/${d}?text=${encodeURIComponent(t('supportWaMsg'))}" target="_blank" rel="noopener" aria-label="${t('supportWa')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></a>`;}
-function footer(){
+const WA_SVG='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>';
+function waHref(){const d=waDigits(S.supportWhatsapp);if(d.length<10||d.length>15)return '';return `https://wa.me/${d}?text=${encodeURIComponent(t('supportWaMsg'))}`;}
+function whatsappButton(){const h=waHref();if(!h)return '';return `<a class="wa-float" href="${h}" target="_blank" rel="noopener" aria-label="${t('supportWa')}">${WA_SVG}</a>`;}
+function whatsappFooter(){const h=waHref();if(!h)return '';return `<a class="wa-soc" href="${h}" target="_blank" rel="noopener" aria-label="${t('supportWa')}">${WA_SVG}</a>`;}
+function footer(active){
  const fb=esc((S.social||{}).facebook||'https://www.facebook.com/sellora.world'),ig=esc((S.social||{}).instagram||'https://www.instagram.com/sellora.world');
  return `<footer><div class="wrap"><div class="fgrid">
- <div><div class="flogo"><img src="sellora-logo.jpg" alt="Sellora"><span class="brand">Sellora</span></div><p>${t('aboutTxt')}</p><div class="social"><a href="${fb}" target="_blank" rel="noopener">f</a><a href="${ig}" target="_blank" rel="noopener">◎</a></div></div>
+ <div><div class="flogo"><img src="sellora-logo.jpg" alt="Sellora"><span class="brand">Sellora</span></div><p>${t('aboutTxt')}</p><div class="social"><a href="${fb}" target="_blank" rel="noopener">f</a><a href="${ig}" target="_blank" rel="noopener">◎</a>${whatsappFooter()}</div></div>
  <div><b>${t('quick')}</b><ul><li><a href="index.html">${t('home')}</a></li><li><a href="tools.html">${t('tools')}</a></li><li><a href="tutorials.html">${t('tutorials')}</a></li><li><a href="dashboard.html">${t('dash')}</a></li></ul></div>
  <div><b>${t('plans')}</b><ul>${plansList().map(p=>`<li><a href="checkout.html?plan=${p.id}"><span class="fp-name">${esc(p[L()])}</span><span class="fp-price">${p.price?num(p.price)+' '+t('egp'):t('agree')}</span></a></li>`).join('')}</ul></div>
  <div><b>${t('follow')}</b><ul><li><a href="${fb}" target="_blank" rel="noopener">${t('facebook')}</a></li><li><a href="${ig}" target="_blank" rel="noopener">${t('instagram')}</a></li><li><a href="account.html">${t('account')}</a></li></ul></div>
  </div><div class="copy">Sellora © 2026 — ${t('rights')}</div></div></footer>
- <div class="bottomnav"><a href="index.html">${t('home')}</a><a href="tools.html">${t('tools')}</a><a href="plans.html">${t('plans')}</a><a href="account.html">${t('account')}</a></div>${whatsappButton()}`;
+ <div class="bottomnav"><a href="index.html">${t('home')}</a><a href="tools.html">${t('tools')}</a><a href="plans.html">${t('plans')}</a><a href="account.html">${t('account')}</a></div>${active==='plans'?whatsappButton():''}`;
 }
-function chrome(active){const h=document.getElementById('hdr'),f=document.getElementById('ftr');if(h)h.innerHTML=header(active);if(f)f.innerHTML=footer();applyChrome();}
+function chrome(active){const h=document.getElementById('hdr'),f=document.getElementById('ftr');if(h)h.innerHTML=header(active);if(f)f.innerHTML=footer(active);applyChrome();}
 function toolCard(x){const locked=S.user&&!allowedTool(x.id);return `<a class="card" href="tool.html?id=${x.id}"><span class="icon">${x.icon}</span><b>${esc(x[L()][0])}</b><p>${esc(x[L()][1])}</p><span class="pts">${num(x.cost)} ${t('pts')}${locked?' · '+t('locked'):''}</span></a>`;}
 function planCard(p){return `<div class="card ${p.id==='pro'?'feat':''}"><b>${esc(p[L()])}</b><div class="price">${p.price?num(p.price)+'<small> '+t('egp')+' '+t('per')+'</small>':t('agree')}</div><ul><li>${num(p.credits)} ${t('planCredits')}</li><li>${num(planToolIds(p.id).length)} ${t('tools')}</li><li>${t('tutorials')}</li></ul><p></p><a class="btn" href="checkout.html?plan=${p.id}">${t('choose')}</a></div>`;}
 function videoEmbed(url){

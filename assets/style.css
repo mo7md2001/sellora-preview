@@ -193,3 +193,6 @@ input,select,textarea{min-width:0}
 .receipt-img{max-width:100%;max-height:320px;border-radius:14px;border:1px solid var(--line);margin-top:10px;object-fit:contain}
 .receipt-thumb{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex:none}
 @media(max-width:900px){.wa-float{bottom:86px;width:52px;height:52px}}
+
+.social a.wa-soc{background:#25D366}
+.social a.wa-soc svg{width:20px;height:20px;fill:#fff}
