@@ -58,7 +58,7 @@ function videoEmbed(url){
  if(yt)return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy"></iframe>`;
  const vm=String(url).match(/vimeo\.com\/(\d+)/);
  if(vm)return `<iframe src="https://player.vimeo.com/video/${vm[1]}" allowfullscreen loading="lazy"></iframe>`;
- return `<video controls preload="metadata" poster="video-poster.png" src="${esc(url)}"></video>`;
+ return `<video controls playsinline preload="metadata" poster="video-poster.png" src="${esc(url)}"></video>`;
 }
 function mainVideo(){const v=S.videos.find(v=>v.tool==='main');return v?v.url:'video.mp4';}
 function msg(id,text,ok){const el=document.getElementById(id);if(el){el.textContent=text;el.className='msg '+(ok?'ok':'err');}}
