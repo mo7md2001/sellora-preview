@@ -46,6 +46,8 @@ Object.assign(T.ar,{overview:'نظرة عامة',subscribers:'المشتركون
 Object.assign(T.en,{overview:'Overview',subscribers:'Subscribers',payNums:'Payment numbers',settings:'Settings',demoAdmin:'Demo preview — changes are saved on your device only',revenue:'Confirmed revenue',activeSubs:'active subscriptions',pendingPay:'Payments to review',aiUsage:'AI usage',estCost:'Estimated cost',usd:'USD',latestPay:'Latest payments',alerts:'Alerts',searchSub:'Search by email',flagged:'Flagged',rejectedReceipt:'Rejected receipt',save:'Save',saved:'Changes saved in the demo preview',price:'Price',toolCost:'Cost per use in credits',on:'On',off:'Off',vodafone:'Vodafone Cash — Egypt',instapay:'InstaPay — Egypt',jordanPay:'Payment method — Jordan',enterNumber:'Enter the number here',payNumsNote:'Numbers stay blank until you enter them yourself, then they appear on the checkout page after saving.',provider:'Provider',providerPrimary:'Current provider',providerBackup:'Backup provider',modelFor:'Model per plan',modelEco:'Economy model',modelStd:'Stronger model',modelStrong:'Strongest available model',usageCount:'Times used',creditsUsed:'Credits used',keyTestFail:'Key test failed — the old key keeps working as it was',keyKeepNote:'The new key is tested before saving and always shown masked. If the test fails, the old key keeps working.',socialLinks:'Social links',facebook:'Facebook',instagram:'Instagram',uploadFile:'Upload a video file from your device (mp4 / webm)',orLink:'— or a YouTube or Vimeo link —',fileDemoNote:'In this demo preview the file plays on your device only and is not kept after closing the page. In the final version it uploads to the platform.',edit:'Edit',cancelEdit:'Cancel edit',kindFile:'Uploaded file',kindLink:'External link',currentMain:'Current main video',saveMain:'Save main video',decided:'Reviewed payments',stApproved:'Approved',stRejected:'Rejected',stPending:'Under review',demoCustomer:'Demo customer',toolOff:'This tool is currently turned off from the admin dashboard',invalidVideo:'Choose an mp4 or webm file, or add a valid YouTube or Vimeo link',needTitleSource:'Enter a video title and upload a file or add a link',invalidUrl:'Enter a valid link starting with https://',overviewNote:'Revenue, subscribers, payments and AI usage on one screen.',paymentsNote:'Approve after confirming the money arrived. The same receipt image cannot be used twice.',subscribersNote:'Search by email and click a user to see their tools and progress. Not every user is shown at once.',plansNote:'Add a new plan, edit each plan name, price and credits, switch it on or off, or delete it. Changes appear on the plans and checkout pages.',toolsNote:'Every platform tool is here. Add a new tool, edit each tool name, description and cost, and switch it on or off.',videosNote:'Change the main video, open any tool and add one or more videos, then reorder and switch them on or off.',aiNote:'Change the provider, key and model per plan yourself, and see usage and estimated cost.',settingsNote:'Every platform setting here: your sign-in, AI, payment numbers, plans and tools, videos, and social links.',trialStatus:'Free trial',noDecided:'No payments reviewed yet',noSubs:'No subscribers match the search',alertLow:'Low AI balance alerts are enabled in the final version.',up:'Move up',down:'Move down',navPayments:'Payment review',navVideos:'Videos',navAi:'AI',ownerLogin:'Your sign-in details',username:'Username',currentPass:'Current password',newPass:'New password',confirmPass:'Confirm new password',credNote:'Change the dashboard username or password. Your current password is required; leave the new one empty to keep it. The password is stored only as a hash on your device. Use the eye to see what you typed.',credErr:'Enter a valid username and your correct current password; a new password must be 8+ characters and match the confirmation',credSaved:'Sign-in details saved in the demo preview',addPlan:'Add a new plan',addTool:'Add a new tool',planNameAr:'Plan name in Arabic',planNameEn:'Plan name in English',toolNameAr:'Tool name in Arabic',toolNameEn:'Tool name in English',toolDescAr:'Tool description in Arabic',toolDescEn:'Tool description in English',statusLbl:'Status',deletePlan:'Delete plan',deleteTool:'Delete tool',videosPerTool:'Videos for each tool',addVideoForTool:'Add a video for this tool',noToolVideos:'No videos for this tool yet',videoCount:'videos',needNames:'Enter the name in Arabic and English',coreToolNote:'Core platform tools are switched off here; delete is for tools you added yourself',viewUser:'View',userTools:'Tools they used',timesUsed:'times',progressLbl:'Progress',backUsers:'Back to users',latestUsers:'Latest users',planToolsLbl:'Plan tools'});
 
 Object.assign(T.ar,{showPass:'إظهار كلمة السر',hidePass:'إخفاء كلمة السر',adminSetup:'إنشاء دخول الإدارة',adminSetupNote:'أول مرة على الجهاز ده: اختاري اسم المستخدم وكلمة السر بتوعك.',adminWrong:'اسم المستخدم أو كلمة السر غلط',adminLocked:'محاولات غلط كتير، استني شوية وحاولي تاني',adminShort:'كلمة السر ٨ حروف على الأقل',adminMismatch:'كلمة السر والتأكيد مش زي بعض',confirmPassShort:'تأكيد كلمة السر'});
+Object.assign(T.ar,{pendingAccounts:'حسابات مستنية موافقتك',pendingAccountsLead:'حسابات جديدة لسه ما تقدرش تدخل. وافقي عشان تبدأ، أو ارفضي. دي موافقة الحساب، ومراجعة الدفع لوحدها.',pendingAccountsEmpty:'مفيش حسابات مستنية دلوقتي',accountPendingMsg:'تم إنشاء حسابك، وهو مستني موافقة صاحبة المنصة. أول ما توافق تقدر تسجل دخول.',accountRejectedMsg:'الحساب ده ما اتوافقش عليه. لو شايف إن ده غلط، كلّم صاحبة المنصة.',accountApprovedMsg:'تمت الموافقة على الحساب، يقدر يدخل دلوقتي',accountRejectedDone:'تم رفض الحساب، ومش هيقدر يدخل',emailTaken:'الإيميل ده مسجل قبل كده، جرّب تسجل دخول',wrongLogin:'الإيميل أو كلمة السر غلط'});
+Object.assign(T.en,{pendingAccounts:'Accounts waiting for your approval',pendingAccountsLead:'New accounts that cannot log in yet. Approve to let them start, or reject. This is account approval; payment review is separate.',pendingAccountsEmpty:'No accounts are waiting right now',accountPendingMsg:'Your account was created and is waiting for the owner to approve it. You can log in as soon as she does.',accountRejectedMsg:'This account was not approved. If you think that is a mistake, contact the owner.',accountApprovedMsg:'Account approved. They can log in now',accountRejectedDone:'Account rejected. They cannot log in',emailTaken:'This email is already registered. Try logging in',wrongLogin:'Wrong email or password'});
 Object.assign(T.en,{showPass:'Show password',hidePass:'Hide password',adminSetup:'Create admin sign-in',adminSetupNote:'First time on this device: choose your username and password.',adminWrong:'Wrong username or password',adminLocked:'Too many wrong attempts. Wait a little and try again',adminShort:'Password must be at least 8 characters',adminMismatch:'Password and confirmation do not match',confirmPassShort:'Confirm password'});
 const KEY='sellora-demo-v2';
 function defState(){return{lang:'ar',theme:'light',user:null,credits:600,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},customPlans:[],deletedPlans:[],customTools:[],planTools:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},owner:{username:'owner'},subscribers:[{id:'s1',nameAr:'سارة محمد',nameEn:'Subscriber A',email:'a@example.com',plan:'pro',credits:420,status:'active',used:[['analysis-identity',5],['caption-generator',12],['marketing-plan',2]]},{id:'s2',nameAr:'أحمد علي',nameEn:'Subscriber B',email:'b@example.com',plan:'starter',credits:90,status:'active',used:[['brand-naming',3]]},{id:'s3',nameAr:'منى حسن',nameEn:'Subscriber C',email:'c@example.com',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt',used:[['ai-assistant',2]]},{id:'s4',nameAr:'كريم سامي',nameEn:'Subscriber D',email:'d@example.com',plan:'pro',credits:575,status:'active',used:[['landing-content',4],['ad-creative',6]]}]};}
@@ -64,7 +66,7 @@ function normalize(s){
  if(!s.planTools||typeof s.planTools!=='object')s.planTools={};
  const legacyTool={brand:'brand-naming',caption:'caption-generator',marketing:'marketing-plan',identity:'analysis-identity',content:'landing-content',ads:'ad-creative',landing:'landing-content',script:'script-writer',assistant:'ai-assistant'};
  if(!Array.isArray(s.subscribers))s.subscribers=d.subscribers;
- s.subscribers.forEach((x,i)=>{const dd=d.subscribers[i]||{};if(!x.email)x.email=dd.email||'';if(!Array.isArray(x.used))x.used=dd.used||[];});
+ s.subscribers.forEach((x,i)=>{const dd=d.subscribers[i]||{};if(!x.email)x.email=dd.email||'';if(!Array.isArray(x.used))x.used=dd.used||[];if(!x.approvalStatus)x.approvalStatus='approved';});
  if(!Array.isArray(s.videos))s.videos=[];if(!Array.isArray(s.payments))s.payments=d.payments;if(!Array.isArray(s.history))s.history=[];
  s.videos.forEach((v,i)=>{if(!v.id)v.id='v'+(i+1)+'-'+(v.tool||'main');if(!v.kind)v.kind='link';if(legacyTool[v.tool])v.tool=legacyTool[v.tool];if(v.active===undefined)v.active=true;});
  (s.history||[]).forEach(h=>{if(legacyTool[h.tool])h.tool=legacyTool[h.tool];});
@@ -147,11 +149,27 @@ function initLanding(){
  const faq=L()==='ar'?[['إزاي بتشتغل النقاط؟','كل أداة ليها تكلفة نقاط، وبتتخصم من رصيدك لما تستخدمها.'],['إزاي بدفع؟','بفودافون كاش أو إنستاباي، وترفع الإيصال جوه المنصة ويتفعل حسابك مؤقتًا لحد المراجعة.'],['فيه تجربة مجانية؟','أيوه، تجربة محدودة بنقاط قليلة قبل الاشتراك.']]:[['How do credits work?','Each tool has a credit cost deducted from your balance when you use it.'],['How do I pay?','With Vodafone Cash or InstaPay; upload the receipt in the platform for temporary activation until review.'],['Is there a free trial?','Yes, a limited trial with a few credits before subscribing.']];
  document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
-function authSubmit(mode){
- const email=document.getElementById('email').value.trim(),pass=document.getElementById('pass').value;
+async function authSubmit(mode){
+ const email=document.getElementById('email').value.trim().toLowerCase(),pass=document.getElementById('pass').value;
  const nameEl=document.getElementById('name');const name=nameEl?nameEl.value.trim():'';
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<6||(mode==='register'&&!name)){msg('m',L()==='ar'?'اكتب الاسم وإيميل صحيح وكلمة سر 6 حروف على الأقل':'Enter a name, valid email and a password of 6+ characters',false);return;}
- S.user={name:name||email.split('@')[0],email};save(S);location.href='dashboard.html';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||pass.length<8||(mode==='register'&&!name)){msg('m',L()==='ar'?'اكتب الاسم وإيميل صحيح وكلمة سر ٨ حروف على الأقل':'Enter a name, valid email and a password of 8+ characters',false);return false;}
+ const acc=S.subscribers.find(x=>String(x.email||'').toLowerCase()===email);
+ if(mode==='register'){
+   if(acc){msg('m',t('emailTaken'),false);return false;}
+   const salt=randomSalt();
+   S.subscribers.unshift({id:'u'+Date.now(),nameAr:name,nameEn:name,email,plan:null,credits:0,status:'pending',approvalStatus:'pending',used:[],salt,passHash:await hashPass(salt,pass)});
+   S.user=null;save(S);msg('m',t('accountPendingMsg'),true);return true;
+ }
+ if(!acc||!acc.passHash||(await hashPass(acc.salt||'',pass))!==acc.passHash){msg('m',t('wrongLogin'),false);return false;}
+ if(acc.approvalStatus==='pending'){msg('m',t('accountPendingMsg'),false);return false;}
+ if(acc.approvalStatus==='rejected'){msg('m',t('accountRejectedMsg'),false);return false;}
+ S.user={name:L()==='ar'?acc.nameAr:acc.nameEn,email};S.credits=Number(acc.credits)||0;save(S);location.href='dashboard.html';return true;
+}
+function decideAccount(id,ok){
+ const x=S.subscribers.find(u=>u.id===id);if(!x||x.approvalStatus!=='pending')return false;
+ x.approvalStatus=ok?'approved':'rejected';x.status=ok?'active':'rejected';
+ if(ok&&!x.trialGranted){x.credits=(Number(x.credits)||0)+50;x.trialGranted=true;}
+ save(S);renderAdmin();msg('m',ok?t('accountApprovedMsg'):t('accountRejectedDone'),ok);return true;
 }
 function initDashboard(){
  chrome('');
@@ -177,7 +195,7 @@ function generate(){
  const x=window._tool;if(x.enabled===false){msg('m',t('toolOff'),false);return;}const proj=document.getElementById('project').value.trim();
  if(!proj){msg('m',t('fill'),false);return;}
  if(S.credits<x.cost){msg('m',t('noCredits'),false);return;}
- S.credits-=x.cost;S.history.push({tool:x.id,project:proj,cost:x.cost});save(S);
+ S.credits-=x.cost;const _acc=S.user&&S.subscribers.find(u=>String(u.email||'').toLowerCase()===String(S.user.email||'').toLowerCase());if(_acc){_acc.credits=S.credits;const _u=(_acc.used||[]).find(u=>u[0]===x.id);if(_u)_u[1]++;else _acc.used.push([x.id,1]);}S.history.push({tool:x.id,project:proj,cost:x.cost});save(S);
  const lines=L()==='ar'
   ?['لمشروع «'+proj+'» دي بداية جاهزة من أداة '+x.ar[0]+':',x.ar[1],'جرّبيها على شغلك وعدّلي عليها بصوتك، النتيجة النهائية في النسخة الكاملة بتطلع من الذكاء الاصطناعي على طول.']
   :['For "'+proj+'", here is a starting point from '+x.en[0]+':',x.en[1],'Try it on your work and make it yours. In the full version the AI result is generated live.'];
@@ -295,7 +313,11 @@ function subscribersHtml(){
      </div>`;
    }
  }
+ const pendingAcc=S.subscribers.filter(x=>x.approvalStatus==='pending');
  return `<h2>${t('subscribers')}</h2>${adminHead('subscribersNote')}
+ <div class="panel admin-panel"><div class="ptop"><b>${t('pendingAccounts')}</b><span class="badge">${num(pendingAcc.length)}</span></div>
+ <p class="admin-note">${t('pendingAccountsLead')}</p>
+ ${pendingAcc.length?pendingAcc.map(x=>`<div class="row"><span><b>${esc(L()==='ar'?x.nameAr:x.nameEn)}</b><small dir="ltr">${esc(x.email||'')}</small></span><span class="admin-actions"><button class="btn" onclick="decideAccount('${x.id}',true)">${t('approve')}</button><button class="ghost" onclick="decideAccount('${x.id}',false)">${t('reject')}</button></span></div>`).join(''):`<p class="sub">${t('pendingAccountsEmpty')}</p>`}</div>
  <div class="panel admin-panel"><label>${t('searchSub')}</label><input id="subSearch" dir="ltr" oninput="renderSubList(this.value)" placeholder="name@example.com">
  <div class="ptop" style="margin-top:16px"><b>${t('latestUsers')}</b></div><div id="subList"></div></div>`;
 }
@@ -305,7 +327,7 @@ function renderSubList(q){
  const list=S.subscribers.filter(x=>!q||String(x.email||'').toLowerCase().includes(q)).slice(0,q?20:10);
  el.innerHTML=list.length?list.map(x=>{
    const name=L()==='ar'?x.nameAr:x.nameEn;
-   const st=x.status==='flagged'?`<span class="badge badge-flag">${t('flagged')} — ${t(x.flag||'rejectedReceipt')}</span>`:`<span class="badge">${t('active')}</span>`;
+   const st=x.approvalStatus==='pending'?`<span class="badge">${t('stPending')}</span>`:x.approvalStatus==='rejected'?`<span class="badge badge-flag">${t('stRejected')}</span>`:x.status==='flagged'?`<span class="badge badge-flag">${t('flagged')} — ${t(x.flag||'rejectedReceipt')}</span>`:`<span class="badge">${t('active')}</span>`;
    return `<div class="row"><span><b>${esc(name)}</b><small dir="ltr">${esc(x.email||'')}</small><small>${x.plan?esc(plan(x.plan)[L()]):t('trialStatus')} · ${num(x.credits)} ${t('pts')}</small></span>
    <span class="admin-actions">${st}<button class="btn" onclick="adminUserDetail='${x.id}';renderAdmin()">${t('viewUser')}</button></span></div>`;
  }).join(''):`<p class="sub">${t('noSubs')}</p>`;
