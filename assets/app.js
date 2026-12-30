@@ -70,7 +70,7 @@ function footer(){
  return `<footer><div class="wrap"><div class="fgrid">
  <div><div class="flogo"><img src="sellora-logo.jpg" alt=""><span class="brand">Sellora</span></div><p>${t('aboutTxt')}</p><div class="social"><a href="${fb}" target="_blank" rel="noopener">f</a><a href="${ig}" target="_blank" rel="noopener">◎</a></div></div>
  <div><b>${t('quick')}</b><ul><li><a href="index.html">${t('home')}</a></li><li><a href="tools.html">${t('tools')}</a></li><li><a href="tutorials.html">${t('tutorials')}</a></li><li><a href="dashboard.html">${t('dash')}</a></li></ul></div>
- <div><b>${t('plans')}</b><ul>${plansList().map(p=>`<li><a href="checkout.html?plan=${p.id}">${p[L()]} — ${p.price?num(p.price)+' '+t('egp'):t('agree')}</a></li>`).join('')}</ul></div>
+ <div><b>${t('plans')}</b><ul>${plansList().map(p=>`<li><a href="checkout.html?plan=${p.id}"><span class="fp-name">${p[L()]}</span><span class="fp-price">${p.price?num(p.price)+' '+t('egp'):t('agree')}</span></a></li>`).join('')}</ul></div>
  <div><b>${t('follow')}</b><ul><li><a href="${fb}" target="_blank" rel="noopener">Facebook</a></li><li><a href="${ig}" target="_blank" rel="noopener">Instagram</a></li><li><a href="account.html">${t('account')}</a></li><li><a href="admin.html">${t('admin')}</a></li></ul></div>
  </div><div class="copy">Sellora © 2026 — ${t('rights')} · ${t('demo')}</div></div></footer>
  <div class="bottomnav"><a href="index.html">${t('home')}</a><a href="tools.html">${t('tools')}</a><a href="plans.html">${t('plans')}</a><a href="account.html">${t('account')}</a></div>`;
