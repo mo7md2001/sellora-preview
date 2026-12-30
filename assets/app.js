@@ -52,14 +52,14 @@ Object.assign(T.en,{showPass:'Show password',hidePass:'Hide password',adminSetup
 const KEY='sellora-demo-v2';
 Object.assign(T.ar,{supportWa:'كلّمنا واتساب',supportWaMsg:'أهلًا، محتاج مساعدة في منصة Sellora',supportTitle:'رقم واتساب الدعم',supportNote:'الرقم ده بيظهر للعملاء في زرار واتساب عشان يكلموكي لو محتاجين مساعدة. اكتبيه بكود الدولة، وسيبيه فاضي لو مش عايزة الزرار يظهر.',supportInvalid:'اكتبي رقم واتساب صحيح بكود الدولة',viewReceipt:'شوف صورة الإيصال',receiptSaved:'صورة الإيصال باينة عندك هنا وهتظهر في مراجعة الدفع'});
 Object.assign(T.en,{supportWa:'Chat on WhatsApp',supportWaMsg:'Hello, I need help with Sellora',supportTitle:'WhatsApp support number',supportNote:'Clients see this number on the WhatsApp button when they need help. Include the country code, or leave it empty to hide the button.',supportInvalid:'Enter a valid WhatsApp number with country code',viewReceipt:'View receipt image',receiptSaved:'Your receipt image is shown here and in payment review'});
-function defState(){return{lang:'ar',theme:'light',user:null,credits:0,totalCredits:0,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},customPlans:[],deletedPlans:[],customTools:[],planTools:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},supportWhatsapp:'',social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},owner:{username:'owner'},subscribers:[{id:'s1',nameAr:'سارة محمد',nameEn:'Sara Mohamed',email:'a@example.com',plan:'pro',credits:420,status:'active',used:[['analysis-identity',5],['caption-generator',12],['marketing-plan',2]]},{id:'s2',nameAr:'أحمد علي',nameEn:'Ahmed Ali',email:'b@example.com',plan:'starter',credits:90,status:'active',used:[['brand-naming',3]]},{id:'s3',nameAr:'منى حسن',nameEn:'Mona Hassan',email:'c@example.com',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt',used:[['ai-assistant',2]]},{id:'s4',nameAr:'كريم سامي',nameEn:'Karim Samy',email:'d@example.com',plan:'pro',credits:575,status:'active',used:[['landing-content',4],['ad-creative',6]]}]};}
+function defState(){return{lang:'ar',theme:'light',user:null,credits:0,totalCredits:0,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},customPlans:[],deletedPlans:[],customTools:[],planTools:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},supportWhatsapp:'',social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},owner:{username:'admin',demo:true,demoV2:true},subscribers:[{id:'s1',nameAr:'سارة محمد',nameEn:'Sara Mohamed',email:'a@example.com',plan:'pro',credits:420,status:'active',used:[['analysis-identity',5],['caption-generator',12],['marketing-plan',2]]},{id:'s2',nameAr:'أحمد علي',nameEn:'Ahmed Ali',email:'b@example.com',plan:'starter',credits:90,status:'active',used:[['brand-naming',3]]},{id:'s3',nameAr:'منى حسن',nameEn:'Mona Hassan',email:'c@example.com',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt',used:[['ai-assistant',2]]},{id:'s4',nameAr:'كريم سامي',nameEn:'Karim Samy',email:'d@example.com',plan:'pro',credits:575,status:'active',used:[['landing-content',4],['ad-creative',6]]}]};}
 function normalize(s){if(!['ar','en'].includes(s.lang))s.lang='ar';if(!['light','dark'].includes(s.theme))s.theme='light';
  const d=defState(); if(s&&typeof s==='object')delete s.reviewer;s=Object.assign({},d,s&&typeof s==='object'?s:{});
  const oldApi=s.api||{};s.api=Object.assign({},d.api,oldApi);s.api.models=Object.assign({},d.api.models,oldApi.models||{});
  if(!s.api.provider)s.api.provider='primary';
  s.paymentNumbers=Object.assign({},d.paymentNumbers,s.paymentNumbers||{});
  s.social=Object.assign({},d.social,s.social||{});if(typeof s.supportWhatsapp!=='string')s.supportWhatsapp='';
- s.owner=Object.assign({},d.owner,s.owner||{}); if(!s.owner.username)s.owner.username='owner';
+ s.owner=Object.assign({},d.owner,s.owner||{}); if(!s.owner.demoV2)s.owner={username:'admin',demo:true,demoV2:true}; if(!s.owner.username)s.owner.username='admin';
  s.planOverrides=s.planOverrides&&typeof s.planOverrides==='object'?s.planOverrides:{};
  s.toolOverrides=s.toolOverrides&&typeof s.toolOverrides==='object'?s.toolOverrides:{};
  if(!Array.isArray(s.customPlans))s.customPlans=[];
@@ -118,7 +118,7 @@ function header(active){
  return `<header><div class="wrap"><div class="hgrid">
  <a class="logo" href="index.html"><img src="sellora-logo.jpg" alt="Sellora"><span><span class="brand">Sellora</span><div class="tag">${t('tag')}</div></span></a>
  <nav>${nav.map(n=>`<a href="${n[0]}" class="${active===n[1]?'on':''}">${t(n[1])}</a>`).join('')}</nav>
- <div class="actions"><a class="soc" href="${fb}" target="_blank" rel="noopener">f</a><a class="soc" href="${ig}" target="_blank" rel="noopener">◎</a><button class="ghost small" id="langBtn" onclick="toggleLang()"></button><button class="ghost small" id="themeBtn" onclick="toggleTheme()"></button>${adminSessionOk()?`<a class="btn small" href="admin.html">${t('account')}</a>`:S.user?`<a class="btn small" href="account.html">${t('account')}</a>`:`<a class="ghost small" href="login.html">${t('login')}</a><a class="btn small" href="register.html">${t('register')}</a>`}</div>
+ <div class="actions"><a class="soc" href="${fb}" target="_blank" rel="noopener">f</a><a class="soc" href="${ig}" target="_blank" rel="noopener">◎</a><button class="ghost small" id="langBtn" onclick="toggleLang()"></button><button class="ghost small" id="themeBtn" onclick="toggleTheme()"></button>${adminSessionOk()?`<a class="btn small" href="admin.html">${t('account')}</a>`:S.user?`<a class="btn small" href="account.html">${t('account')}</a>`:`<a class="ghost small auth-btn" href="login.html">${t('login')}</a><a class="btn small auth-btn" href="register.html">${t('register')}</a>`}</div>
  </div></div></header>`;
 }
 function waDigits(v){let d=String(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(/^01\d{9}$/.test(d))d='20'+d.slice(1);return d;}
@@ -165,9 +165,9 @@ async function authSubmit(mode){
    // Same public login form: owner username+password opens admin, no visible admin link.
    S.owner=S.owner||{};
    if(!S.owner.passHash){
-     if(!/^[a-z0-9][a-z0-9_.-]{2,}$/.test(email)){msg('m',t('adminErr'),false);return false;}
-     if(pass.length<8){msg('m',t('adminShort'),false);return false;}
-     S.owner.username=email;await setOwnerPass(pass);delete S.owner.fails;delete S.owner.lockUntil;save(S);startAdminSession();location.href='admin.html';return true;
+     // Demo preview entry (changeable later in Settings): admin / sellora123
+     if(email!=='admin'||pass!=='sellora123'){msg('m',t('wrongLogin'),false);return false;}
+     S.owner.username='admin';await setOwnerPass(pass);delete S.owner.fails;delete S.owner.lockUntil;save(S);startAdminSession();location.href='admin.html';return true;
    }
    if(S.owner.lockUntil&&S.owner.lockUntil>Date.now()){msg('m',t('adminLocked'),false);return false;}
    const ok=email===String(S.owner.username||'').toLowerCase()&&(await verifyOwnerPass(pass));
@@ -662,6 +662,7 @@ function ownerCredHtml(){
  <label>${t('username')}</label><input id="own-username" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(u)}">
  <label>${t('currentPass')}</label>${pwHtml('own-current','current-password')}
  <label>${t('newPass')}</label>${pwHtml('own-new','new-password')}
+ <label>${t('confirmPass')}</label>${pwHtml('own-confirm','new-password')}
  <button class="btn admin-save" onclick="saveOwnerCred()">${t('save')}</button></div>`;
 }
 async function saveOwnerCred(data){
@@ -669,8 +670,8 @@ async function saveOwnerCred(data){
  const username=String(d.username||'').trim().toLowerCase(),current=String(d.current||''),newPass=String(d.newPass||''),confirm=String(d.confirm||'');
  if(!/^[a-z0-9][a-z0-9_.-]{2,}$/.test(username)||!current||(newPass&&(newPass.length<8||newPass!==confirm))){msg('m',t('credErr'),false);return false;}
  if(S.owner&&S.owner.passHash&&!(await verifyOwnerPass(current))){msg('m',t('credErr'),false);return false;}
- S.owner=S.owner||{};S.owner.username=username;
- if(newPass)await setOwnerPass(newPass);
+ S.owner=S.owner||{};S.owner.username=username;S.owner.demo=false;S.owner.demoV2=true;
+ if(newPass)await setOwnerPass(newPass);startAdminSession();
  save(S);renderAdmin();msg('m',t('credSaved'),true);return true;
 }
 async function hashPass(salt,pw){
