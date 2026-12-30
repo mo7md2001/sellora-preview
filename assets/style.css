@@ -21,7 +21,10 @@ nav a.on,nav a:hover{color:var(--blue)}
 .auth-btn{min-width:118px;height:38px;padding:0 14px!important;font-size:13px;border-radius:10px;line-height:1}
 .btn,.ghost{display:inline-flex;align-items:center;justify-content:center;border-radius:11px;padding:11px 20px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;transition:.25s;text-align:center}
 .btn{background:var(--blue);color:#fff;border:1px solid var(--blue)}
-html[data-theme=dark] .btn{color:#04121F}
+a.btn,a.btn:link,a.btn:visited,a.btn:hover,a.btn:active,button.btn{color:#fff}
+html[data-theme=dark] .btn,html[data-theme=dark] a.btn,html[data-theme=dark] a.btn:visited{color:#04121F}
+a.ghost:visited{color:var(--ink)}a.ghost:hover{color:var(--blue)}
+.user-chip{max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .ghost:hover{border-color:var(--blue);color:var(--blue)}
@@ -196,3 +199,5 @@ input,select,textarea{min-width:0}
 
 .social a.wa-soc{background:#25D366}
 .social a.wa-soc svg{width:20px;height:20px;fill:#fff}
+
+a.soc:visited{color:var(--blue)}.social a:visited{color:#fff}a.wa-float:visited{color:#fff}

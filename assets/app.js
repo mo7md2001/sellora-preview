@@ -118,7 +118,7 @@ function header(active){
  return `<header><div class="wrap"><div class="hgrid">
  <a class="logo" href="index.html"><img src="sellora-logo.jpg" alt="Sellora"><span><span class="brand">Sellora</span><div class="tag">${t('tag')}</div></span></a>
  <nav>${nav.map(n=>`<a href="${n[0]}" class="${active===n[1]?'on':''}">${t(n[1])}</a>`).join('')}</nav>
- <div class="actions"><a class="soc" href="${fb}" target="_blank" rel="noopener">f</a><a class="soc" href="${ig}" target="_blank" rel="noopener">◎</a><button class="ghost small" id="langBtn" onclick="toggleLang()"></button><button class="ghost small" id="themeBtn" onclick="toggleTheme()"></button>${adminSessionOk()?`<a class="btn small" href="admin.html">${t('account')}</a>`:S.user?`<a class="btn small" href="account.html">${t('account')}</a>`:`<a class="ghost small auth-btn" href="login.html">${t('login')}</a><a class="btn small auth-btn" href="register.html">${t('register')}</a>`}</div>
+ <div class="actions"><a class="soc" href="${fb}" target="_blank" rel="noopener">f</a><a class="soc" href="${ig}" target="_blank" rel="noopener">◎</a><button class="ghost small" id="langBtn" onclick="toggleLang()"></button><button class="ghost small" id="themeBtn" onclick="toggleTheme()"></button>${adminSessionOk()?`<a class="btn small auth-btn user-chip" href="admin.html" title="${t('admin')}">${esc((S.owner&&S.owner.username)||t('admin'))}</a><button class="ghost small auth-btn" onclick="logoutAll()">${t('logout')}</button>`:S.user?`<a class="btn small auth-btn user-chip" href="account.html" title="${esc(S.user.name||t('account'))}">${esc(String(S.user.name||t('account')).split(' ')[0])}</a><button class="ghost small auth-btn" onclick="logoutAll()">${t('logout')}</button>`:`<a class="ghost small auth-btn" href="login.html">${t('login')}</a><a class="btn small auth-btn" href="register.html">${t('register')}</a>`}</div>
  </div></div></header>`;
 }
 function waDigits(v){let d=String(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(/^01\d{9}$/.test(d))d='20'+d.slice(1);return d;}
@@ -269,6 +269,7 @@ function initAccount(){
  ${hist.length?hist.map(h=>`<div class="row"><span><b>${esc(tool(h.tool)[L()][0])}</b><small>${esc(h.project||'')}</small></span><span class="pts">-${num(h.cost)} ${t('pts')}</span></div>`).join(''):`<p class="sub">${t('noActivity')}</p>`}`;
 }
 function resetDemo(){if(typeof confirm==='function'&&!confirm(t('confirmReset')))return;try{sessionStorage.removeItem('sellora-admin-session');}catch(e){}const keep={lang:S.lang,theme:S.theme};S=Object.assign(defState(),keep);save(S);location.reload();}
+function logoutAll(){try{sessionStorage.removeItem('sellora-admin-session');}catch(e){}if(S.user){logout();return;}location.href='index.html';}
 function logout(){syncAccount();S.user=null;S.credits=0;S.totalCredits=0;S.plan=null;S.planStatus=null;S.history=[];save(S);location.href='index.html';}
 function initTutorials(){
  chrome('video');
