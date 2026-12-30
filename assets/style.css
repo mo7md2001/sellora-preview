@@ -159,3 +159,8 @@ html[data-theme=dark] .badge-flag{background:#3D1420;color:#FFB3C1}
  .admin-main .sub{margin-inline:auto}
 }
 @media(max-width:520px){.admin-stats{grid-template-columns:1fr}.admin-tool-edit{width:100%}.admin-tool-edit input[type=number]{flex:1}}
+.admin-h3{margin:34px 0 0;font-size:22px;text-align:start}
+@media(max-width:820px){.admin-h3{text-align:center}}
+.admin-tool-details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;background:var(--surface)}
+.admin-tool-details summary{cursor:pointer;font-weight:800;padding:4px 0}
+.admin-tool-details label{margin-top:14px}

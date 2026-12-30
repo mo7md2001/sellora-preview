@@ -1,14 +1,39 @@
 'use strict';
 const TOOLS=[
-{id:'brand',icon:'✦',cost:25,ar:['ابتكار اسم البراند','أسماء مقترحة مع سبب الاختيار'],en:['Brand name studio','Name ideas with the reasoning behind each']},
-{id:'caption',icon:'✎',cost:10,ar:['كاتب الكابشن','كابشن جاهز للنشر على السوشيال'],en:['Caption writer','Ready-to-post social captions']},
-{id:'marketing',icon:'◎',cost:35,ar:['خطة التسويق','خطة حملة كاملة لمشروعك'],en:['Marketing plan','A complete campaign plan for your business']},
-{id:'identity',icon:'◐',cost:20,ar:['الهوية والتحليل','نيش واسم براند وألوان متناسقة'],en:['Identity and analysis','Niche, brand name and matching colours']},
-{id:'content',icon:'☰',cost:15,ar:['محتوى يبيع','سكريبت وصفحة هبوط جاهزة للنشر'],en:['Content that sells','Scripts and a landing page ready to publish']},
-{id:'ads',icon:'➤',cost:30,ar:['أفكار إعلانات','أفكار إعلانات قابلة للتنفيذ'],en:['Ad ideas','Practical ad ideas you can run']},
-{id:'landing',icon:'▣',cost:30,ar:['صفحة هبوط','محتوى صفحة هبوط كاملة لمنتجك'],en:['Landing page','Complete landing page content for your product']},
-{id:'script',icon:'▶',cost:15,ar:['سكريبت فيديو','سكريبت ريلز قصير جاهز للتصوير'],en:['Video script','A short reels script ready to film']},
-{id:'assistant',icon:'✧',cost:5,ar:['المساعد الذكي','اسأل أي سؤال عن مشروعك'],en:['Smart assistant','Ask anything about your business']}];
+{id:"analysis-identity",icon:"✦",cost:25,ar:["التحليل والهوية","نيش واسم براند وألوان متناسقة من أول خطوة."],en:["Analysis & identity","Niche, brand name and matching colours from step one."]},
+{id:"landing-content",icon:"▣",cost:30,ar:["محتوى صفحة الهبوط","محتوى يحوّل الزوار لعملاء."],en:["Landing page content","Copy that turns visitors into customers."]},
+{id:"product-source",icon:"◐",cost:20,ar:["أفكار المنتجات","أفكار منتجات قابلة للبيع ونسختك منها."],en:["Product ideas","Sellable product ideas and your own version."]},
+{id:"profit-calculator",icon:"%",cost:10,ar:["حاسبة الأرباح","احسب تكلفتك وسعرك وربحك بوضوح."],en:["Profit calculator","See your costs, price and profit clearly."]},
+{id:"social-media",icon:"✎",cost:10,ar:["محتوى السوشيال ميديا","سكريبت وكابشن وريلز وإعادة صياغة."],en:["Social media content","Scripts, captions, reels and rewrites."]},
+{id:"marketing-plan",icon:"◎",cost:35,ar:["خطة التسويق","خطة حملة كاملة لمشروعك."],en:["Marketing plan","A complete campaign plan for your business."]},
+{id:"ad-creative",icon:"➤",cost:25,ar:["أفكار الإعلانات","أفكار إعلانات قابلة للتنفيذ."],en:["Ad ideas","Practical ad concepts you can run."]},
+{id:"ai-assistant",icon:"✧",cost:5,ar:["المساعد الذكي","اسأل واحصل على إجابات سريعة لشغلك."],en:["AI assistant","Ask and get quick answers for your work."]},
+{id:"legal-pages",icon:"§",cost:0,ar:["الصفحات القانونية","قوالب سياسات وشروط جاهزة."],en:["Legal pages","Ready policy and terms templates."]},
+{id:"brand-naming",icon:"✦",cost:25,ar:["استوديو ابتكار الأسماء","أسماء براند مميزة وسهلة التذكر."],en:["Brand naming studio","Distinctive, memorable brand names."]},
+{id:"visual-identity",icon:"◐",cost:35,ar:["الهوية البصرية","ألوان وخطوط وشكل هوية متناسق."],en:["Visual identity","Matching colours, fonts and identity direction."]},
+{id:"deep-analysis",icon:"⬢",cost:50,ar:["التحليل الاستراتيجي العميق","تحليل سوق ومنافسين وفرص بعمق."],en:["Deep strategic analysis","Deep market, competitor and opportunity analysis."]},
+{id:"website-construction",icon:"▦",cost:50,ar:["بناء وتجهيز الموقع","خطة صفحات وإعدادات موقعك أو متجرك خطوة بخطوة."],en:["Website setup & build plan","Step-by-step pages and settings plan for your site or store."]},
+{id:"social-integration",icon:"⇄",cost:10,ar:["ربط السوشيال ميديا","خطة ربط حساباتك وبيكسل التتبع بمتجرك."],en:["Social media integration","Plan to connect your accounts and tracking pixel to your store."]},
+{id:"email-marketing",icon:"✉",cost:25,ar:["التسويق عبر الإيميل","سلاسل إيميلات ترحيب وبيع واسترجاع سلة."],en:["Email marketing","Welcome, sales and abandoned-cart email sequences."]},
+{id:"build-my-version",icon:"⧉",cost:10,ar:["إنشاء نسختي من المنتج","حوّل منتج ناجح لنسخة مميزة باسمك."],en:["Build my version","Turn a proven product into your own distinctive version."]},
+{id:"daily-funnel",icon:"↗",cost:10,ar:["محرك القمع اليومي","احسب محتاج كام زيارة وطلب كل يوم."],en:["Daily funnel engine","Work out the visits and orders you need daily."]},
+{id:"monthly-goal-planner",icon:"◷",cost:10,ar:["مخطط الأهداف الشهرية","خطة شهر بأرقام ومهام أسبوعية."],en:["Monthly goal planner","A month plan with numbers and weekly tasks."]},
+{id:"script-writer",icon:"▶",cost:15,ar:["كاتب السكريبت","سكريبت فيديو قصير جاهز للتصوير."],en:["Script writer","Short video script ready to film."]},
+{id:"caption-generator",icon:"✎",cost:10,ar:["كاتب الكابشن","كابشنات جاهزة للنشر مع هاشتاجات."],en:["Caption generator","Ready-to-post captions with hashtags."]},
+{id:"reels-studio",icon:"▷",cost:20,ar:["استوديو الريلز","أفكار ريلز بهوك وتنفيذ سريع."],en:["Reels studio","Reels ideas with hooks and quick execution."]},
+{id:"content-rewriter",icon:"⟳",cost:10,ar:["إعادة صياغة المحتوى","صياغات أقوى لنفس النص."],en:["Content rewriter","Stronger versions of the same text."]},
+{id:"qa-generator",icon:"?",cost:10,ar:["توليد الأسئلة والأجوبة","أسئلة العملاء المتوقعة وإجاباتها."],en:["Q&A generator","Expected customer questions with answers."]},
+{id:"idea-lab",icon:"✧",cost:15,ar:["مختبر الأفكار","أفكار محتوى وعروض جديدة لمجالك."],en:["Idea lab","Fresh content and offer ideas for your field."]},
+{id:"trends-tracker",icon:"↟",cost:15,ar:["متتبع التريندات","زوايا تريند مناسبة لمجالك وكيف تركبها."],en:["Trends tracker","Trend angles that fit your field and how to use them."]},
+{id:"campaign-launch",icon:"➤",cost:30,ar:["إطلاق الحملة","هيكل حملة إعلانية جاهز للإطلاق والمتابعة."],en:["Campaign launch","Ad campaign structure ready to launch and monitor."]},
+{id:"tracking-analytics",icon:"⌁",cost:20,ar:["التسويق والتتبع","خطة بيكسل وأحداث وقراءة أرقام حملاتك."],en:["Marketing & tracking","Pixel, events and reading your campaign numbers."]},
+{id:"external-tools",icon:"⚙",cost:0,ar:["أدوات خارجية مساعدة","ترشيحات أدوات خارجية تناسب شغلك وميزانيتك."],en:["External helper tools","External tool recommendations for your work and budget."]},
+{id:"chatbot-setup",icon:"◍",cost:25,ar:["إعداد الشات بوت","سيناريوهات رد آلي لأسئلة عملائك وطلباتهم."],en:["Chatbot setup","Automated reply flows for customer questions and orders."]},
+{id:"content-calendar",icon:"▤",cost:20,ar:["تقويم المحتوى","خطة محتوى شهر كامل بمواعيد وأنواع."],en:["Content calendar","A full month of content with dates and types."]},
+{id:"offer-builder",icon:"★",cost:20,ar:["باني العروض","عرض بيعي قوي بسعر وحزمة وضمان."],en:["Offer builder","A strong offer with price, bundle and guarantee."]},
+{id:"booking-page-content",icon:"▣",cost:20,ar:["محتوى صفحة الحجز","نصوص صفحة حجز وتقييمات تبني ثقة."],en:["Booking page content","Booking and review page copy that builds trust."]},
+{id:"review-replies",icon:"♡",cost:10,ar:["الرد على التقييمات","ردود محترفة على التقييمات الحلوة والصعبة."],en:["Review replies","Professional replies to good and tough reviews."]},
+{id:"competitor-analysis",icon:"◎",cost:30,ar:["تحليل المنافسين","قراءة منافسيك ونقطة تميزك عنهم."],en:["Competitor analysis","Read your competitors and find your edge."]}];
 const PLANS=[
 {id:'starter',price:350,credits:300,ar:'البداية',en:'Starter'},
 {id:'pro',price:750,credits:600,ar:'الاحتراف',en:'Pro'},
@@ -17,34 +42,54 @@ const T={
 ar:{tag:'أدوات ذكاء اصطناعي للأعمال',home:'الرئيسية',tools:'الأدوات',video:'الفيديو',plans:'الباقات',start:'ابدأ مجانًا',lang:'الإنجليزية',dark:'الداكن',light:'الفاتح',account:'حسابي',dash:'لوحة المشترك',login:'تسجيل الدخول',register:'إنشاء حساب',credits:'نقطة',pts:'نقاط',left:'النقاط المتبقية',of:'من',choose:'اختار الباقة',per:'/ شهر',egp:'جنيه',agree:'حسب الاتفاق',demo:'معاينة تفاعلية للتجربة — كل الأزرار شغالة والبيانات على جهازك بس',back:'رجوع',generate:'ولّد النتيجة',project:'اسم المشروع',desc:'وصف قصير للمشروع',tone:'النبرة',friendly:'ودودة',pro:'احترافية',bold:'جريئة',resultDemo:'نتيجة تجريبية للمعاينة فقط',deducted:'اتخصم من رصيدك',balanceNow:'رصيدك دلوقتي',noCredits:'نقطك مش كفاية، رقّي باقتك أو جدد الاشتراك',fill:'املأ اسم المشروع الأول',toolVideos:'فيديوهات شرح الأداة',history:'آخر الاستخدامات',noHistory:'لسه ما استخدمتش أدوات',openTools:'افتح الأدوات',upgrade:'رقّي باقتك',currentPlan:'باقتك الحالية',noPlan:'لسه ما اخترتش باقة',pending:'قيد مراجعة الدفع — تفعيل مؤقت',active:'مفعلة',name:'الاسم',email:'البريد الإلكتروني',pass:'كلمة السر',create:'إنشاء الحساب',haveAcc:'عندك حساب؟ سجل دخول',noAcc:'ما عندكش حساب؟ إنشاء حساب',welcome:'أهلًا بيك',trial:'تجربة مجانية محدودة',payTitle:'إتمام الاشتراك',payNote:'حوّل بفودافون كاش أو إنستاباي، وارفع صورة الإيصال هنا. أرقام الدفع بتظهر في النسخة النهائية.',sender:'رقم المحفظة اللي حولت منها',receipt:'صورة إيصال التحويل',sendReceipt:'إرسال الإيصال',tempOk:'تم استلام الإيصال واتفعّل حسابك مؤقتًا بنقاط محدودة لحد مراجعة الدفع',needReceipt:'ارفع صورة الإيصال واكتب رقم المحفظة',goDash:'روح لوحة المشترك',reset:'تصفير التجربة',logout:'تسجيل الخروج',renew:'تجديد الاشتراك',admin:'لوحة الأدمن',payments:'مراجعة الدفعات',approve:'موافقة',reject:'رفض',approved:'تمت الموافقة وتفعيل الاشتراك كامل',rejected:'اترفض الدفع واتلغى التفعيل المؤقت',noPayments:'مفيش دفعات مستنية مراجعة',manageVideos:'إدارة الفيديوهات',addVideo:'إضافة فيديو',vTitle:'عنوان الفيديو',vUrl:'رابط يوتيوب أو فيميو',vTool:'الأداة',mainVideo:'الفيديو الرئيسي',del:'حذف',apiSet:'إعدادات الذكاء الاصطناعي',apiKey:'مفتاح API',apiModel:'الموديل',testSave:'تجربة وحفظ',apiOk:'تمت التجربة والحفظ — المفتاح ظاهر مخفي',about:'عن المنصة',quick:'روابط سريعة',follow:'تابعنا',rights:'كل الحقوق محفوظة',aboutTxt:'منصة أدوات ذكاء اصطناعي لبناء البراندات: من فكرة لبراند ناجح.',faq:'الأسئلة الشائعة',watch:'شاهد كيف تعمل المنصة',toolsTitle:'أدوات جاهزة لشغلك اليومي',plansTitle:'الباقات',heroA:'ابنِ مشروعك وسوّقه',heroB:'بأدوات ذكاء اصطناعي جاهزة',lead:'هوية ومحتوى وإعلانات وخطة تسويق في مكان واحد، بلغة عربية مفهومة وتجربة سريعة على التليفون واللابتوب.',seePlans:'شوف الباقات',startTrial:'ابدأ التجربة المجانية',tutorials:'فيديوهات الشرح',allTools:'كل الأدوات',useTool:'استخدم الأداة',regTitle:'ابدأ تجربتك المجانية',loginTitle:'أهلًا بعودتك',accTitle:'حسابي',adminNote:'دي معاينة لصلاحيات صاحبة المنصة: موافقة الدفع، فيديوهات كل أداة، وإعدادات الذكاء الاصطناعي.',planCredits:'نقاط الباقة',status:'الحالة',customer:'العميل',amount:'المبلغ'},
 en:{tag:'AI tools for small businesses',home:'Home',tools:'Tools',video:'Video',plans:'Plans',start:'Start free',lang:'Arabic',dark:'Dark',light:'Light',account:'Account',dash:'Dashboard',login:'Log in',register:'Create account',credits:'credits',pts:'credits',left:'Credits left',of:'of',choose:'Choose plan',per:'/ month',egp:'EGP',agree:'By agreement',demo:'Interactive demo preview — every button works, data stays on your device',back:'Back',generate:'Generate result',project:'Project name',desc:'Short project description',tone:'Tone',friendly:'Friendly',pro:'Professional',bold:'Bold',resultDemo:'Demo result for preview only',deducted:'Deducted from your balance',balanceNow:'Your balance now',noCredits:'Not enough credits — upgrade or renew your plan',fill:'Enter the project name first',toolVideos:'Tool explainer videos',history:'Recent activity',noHistory:'No tools used yet',openTools:'Open tools',upgrade:'Upgrade plan',currentPlan:'Your current plan',noPlan:'No plan chosen yet',pending:'Payment under review — temporary activation',active:'Active',name:'Name',email:'Email',pass:'Password',create:'Create account',haveAcc:'Have an account? Log in',noAcc:'No account? Create one',welcome:'Welcome',trial:'Limited free trial',payTitle:'Complete subscription',payNote:'Transfer with Vodafone Cash or InstaPay, then upload the receipt here. Payment numbers appear in the final version.',sender:'Wallet number you sent from',receipt:'Transfer receipt image',sendReceipt:'Send receipt',tempOk:'Receipt received — temporary activation with limited credits until payment review',needReceipt:'Upload the receipt image and enter the wallet number',goDash:'Go to dashboard',reset:'Reset demo',logout:'Log out',renew:'Renew subscription',admin:'Admin dashboard',payments:'Payment review',approve:'Approve',reject:'Reject',approved:'Approved — subscription fully activated',rejected:'Payment rejected — temporary activation cancelled',noPayments:'No payments waiting for review',manageVideos:'Video management',addVideo:'Add video',vTitle:'Video title',vUrl:'YouTube or Vimeo link',vTool:'Tool',mainVideo:'Main video',del:'Delete',apiSet:'AI settings',apiKey:'API key',apiModel:'Model',testSave:'Test and save',apiOk:'Tested and saved — key shown masked',about:'About',quick:'Quick links',follow:'Follow us',rights:'All rights reserved',aboutTxt:'AI tools platform for building brands: from an idea to a successful brand.',faq:'FAQ',watch:'Watch how it works',toolsTitle:'Tools ready for your daily work',plansTitle:'Plans',heroA:'Build and market your business',heroB:'with ready AI tools',lead:'Identity, content, ads and a marketing plan in one place, fast on phone and laptop.',seePlans:'View plans',startTrial:'Start free trial',tutorials:'Explainer videos',allTools:'All tools',useTool:'Use tool',regTitle:'Start your free trial',loginTitle:'Welcome back',accTitle:'My account',adminNote:'Preview of the owner controls: payment approval, per-tool videos, and AI settings.',planCredits:'Plan credits',status:'Status',customer:'Customer',amount:'Amount'}};
 
-Object.assign(T.ar,{overview:'نظرة عامة',subscribers:'المشتركون',payNums:'أرقام الدفع',settings:'الإعدادات',demoAdmin:'معاينة تجريبية — التعديلات بتتحفظ على جهازك بس',revenue:'الإيرادات المؤكدة',activeSubs:'اشتراك مفعّل',pendingPay:'دفعات للمراجعة',aiUsage:'استخدام الذكاء الاصطناعي',estCost:'تكلفة تقديرية',usd:'دولار',latestPay:'أحدث الدفعات',alerts:'التنبيهات',reviewerNote:'حساب مراجعة الدفع يشوف قسم مراجعة الدفع بس، من غير باقي الإعدادات.',ownerRole:'صاحبة المنصة',reviewerRole:'حساب مراجعة الدفع',fullAccess:'تحكم كامل في كل الأقسام',paymentsOnly:'مراجعة الدفع بس — لا فيديوهات ولا إعدادات ولا مفتاح',searchSub:'بحث بالاسم',flagged:'معلّم عليه',rejectedReceipt:'إيصال مرفوض',save:'حفظ',saved:'اتحفظت التعديلات في المعاينة التجريبية',price:'السعر',toolCost:'تكلفة الاستخدام بالنقاط',on:'شغالة',off:'موقوفة',vodafone:'فودافون كاش — مصر',instapay:'إنستاباي — مصر',jordanPay:'طريقة الدفع — الأردن',enterNumber:'اكتبي الرقم هنا',payNumsNote:'الأرقام فاضية لحد ما تكتبيها بنفسك، وبتظهر للمشترك في صفحة الدفع بعد الحفظ.',provider:'المزوّد',providerPrimary:'المزوّد الحالي',providerBackup:'مزوّد بديل احتياطي',modelFor:'الموديل لكل باقة',modelEco:'الموديل الاقتصادي',modelStd:'الموديل الأقوى',modelStrong:'أقوى موديل متاح',usageCount:'مرات الاستخدام',creditsUsed:'النقاط المستخدمة',keyTestFail:'تجربة المفتاح فشلت — القديم فضل شغال زي ما هو',keyKeepNote:'المفتاح الجديد بيتجرب قبل الحفظ وبيظهر مخفي دايمًا. لو التجربة فشلت، القديم يفضل شغال.',socialLinks:'روابط السوشيال',facebook:'فيسبوك',instagram:'إنستجرام',uploadFile:'رفع ملف فيديو من جهازك (mp4 / webm)',orLink:'— أو رابط يوتيوب أو فيميو —',fileDemoNote:'في المعاينة التجريبية الملف بيشتغل على جهازك بس ومش بيتحفظ بعد قفل الصفحة. في النسخة النهائية بيترفع على المنصة.',edit:'تعديل',cancelEdit:'إلغاء التعديل',kindFile:'ملف مرفوع',kindLink:'رابط خارجي',currentMain:'الفيديو الرئيسي الحالي',saveMain:'حفظ الفيديو الرئيسي',decided:'دفعات اتراجعت',stApproved:'مقبولة',stRejected:'مرفوضة',stPending:'قيد المراجعة',demoCustomer:'عميل تجريبي',toolOff:'الأداة دي موقوفة حاليًا من لوحة التحكم',invalidVideo:'اختاري ملف mp4 أو webm، أو حطي رابط يوتيوب أو فيميو صحيح',needTitleSource:'اكتبي عنوان الفيديو وارفعي ملف أو حطي رابط',invalidUrl:'اكتبي رابط صحيح يبدأ بـ https://',overviewNote:'الإيرادات والمشتركون والدفعات واستخدام الذكاء الاصطناعي في شاشة واحدة.',paymentsNote:'وافقي بعد ما تتأكدي إن الفلوس وصلت. نفس صورة الإيصال ما تنفعش تتستخدم مرتين.',subscribersNote:'كل المشتركين وباقاتهم ونقاطهم، والحسابات المعلّم عليها.',plansNote:'عدّلي سعر كل باقة ونقاطها، والتعديل بيظهر في صفحة الباقات والدفع.',toolsNote:'عدّلي تكلفة كل أداة بالنقاط، وشغّليها أو وقّفيها. الأداة الموقوفة بتختفي من صفحة الأدوات.',videosNote:'غيّري الفيديو الرئيسي وضيفي أكتر من فيديو شرح لكل أداة، ورتّبيهم بالأسهم.',aiNote:'غيّري المزوّد والمفتاح والموديل لكل باقة بنفسك، وشوفي الاستخدام والتكلفة التقديرية.',settingsNote:'روابط السوشيال وصلاحيات الفريق.',trialStatus:'تجربة مجانية',noDecided:'لسه مفيش دفعات اتراجعت',noSubs:'مفيش مشتركين مطابقين للبحث',alertLow:'تنبيه عند قرب انتهاء رصيد الذكاء الاصطناعي مفعّل في النسخة النهائية.',up:'لأعلى',down:'لأسفل',navPayments:'مراجعة الدفع',navVideos:'الفيديوهات',navAi:'الذكاء الاصطناعي'});
-Object.assign(T.en,{overview:'Overview',subscribers:'Subscribers',payNums:'Payment numbers',settings:'Settings',demoAdmin:'Demo preview — changes are saved on your device only',revenue:'Confirmed revenue',activeSubs:'active subscriptions',pendingPay:'Payments to review',aiUsage:'AI usage',estCost:'Estimated cost',usd:'USD',latestPay:'Latest payments',alerts:'Alerts',reviewerNote:'The payment reviewer account sees the payment review section only, without the other settings.',ownerRole:'Platform owner',reviewerRole:'Payment reviewer account',fullAccess:'Full control of every section',paymentsOnly:'Payment review only — no videos, settings or key',searchSub:'Search by name',flagged:'Flagged',rejectedReceipt:'Rejected receipt',save:'Save',saved:'Changes saved in the demo preview',price:'Price',toolCost:'Cost per use in credits',on:'On',off:'Off',vodafone:'Vodafone Cash — Egypt',instapay:'InstaPay — Egypt',jordanPay:'Payment method — Jordan',enterNumber:'Enter the number here',payNumsNote:'Numbers stay blank until you enter them yourself, then they appear on the checkout page after saving.',provider:'Provider',providerPrimary:'Current provider',providerBackup:'Backup provider',modelFor:'Model per plan',modelEco:'Economy model',modelStd:'Stronger model',modelStrong:'Strongest available model',usageCount:'Times used',creditsUsed:'Credits used',keyTestFail:'Key test failed — the old key keeps working as it was',keyKeepNote:'The new key is tested before saving and always shown masked. If the test fails, the old key keeps working.',socialLinks:'Social links',facebook:'Facebook',instagram:'Instagram',uploadFile:'Upload a video file from your device (mp4 / webm)',orLink:'— or a YouTube or Vimeo link —',fileDemoNote:'In this demo preview the file plays on your device only and is not kept after closing the page. In the final version it uploads to the platform.',edit:'Edit',cancelEdit:'Cancel edit',kindFile:'Uploaded file',kindLink:'External link',currentMain:'Current main video',saveMain:'Save main video',decided:'Reviewed payments',stApproved:'Approved',stRejected:'Rejected',stPending:'Under review',demoCustomer:'Demo customer',toolOff:'This tool is currently turned off from the admin dashboard',invalidVideo:'Choose an mp4 or webm file, or add a valid YouTube or Vimeo link',needTitleSource:'Enter a video title and upload a file or add a link',invalidUrl:'Enter a valid link starting with https://',overviewNote:'Revenue, subscribers, payments and AI usage on one screen.',paymentsNote:'Approve after confirming the money arrived. The same receipt image cannot be used twice.',subscribersNote:'All subscribers with their plans and credits, plus flagged accounts.',plansNote:'Edit each plan price and credits; changes appear on the plans and checkout pages.',toolsNote:'Edit each tool credit cost and turn it on or off. A turned-off tool disappears from the tools page.',videosNote:'Change the main video, add several explainer videos per tool, and reorder them with the arrows.',aiNote:'Change the provider, key and model per plan yourself, and see usage and estimated cost.',settingsNote:'Social links and team roles.',trialStatus:'Free trial',noDecided:'No payments reviewed yet',noSubs:'No subscribers match the search',alertLow:'Low AI balance alerts are enabled in the final version.',up:'Move up',down:'Move down',navPayments:'Payment review',navVideos:'Videos',navAi:'AI'});
+Object.assign(T.ar,{overview:'نظرة عامة',subscribers:'المشتركون',payNums:'أرقام الدفع',settings:'الإعدادات',demoAdmin:'معاينة تجريبية — التعديلات بتتحفظ على جهازك بس',revenue:'الإيرادات المؤكدة',activeSubs:'اشتراك مفعّل',pendingPay:'دفعات للمراجعة',aiUsage:'استخدام الذكاء الاصطناعي',estCost:'تكلفة تقديرية',usd:'دولار',latestPay:'أحدث الدفعات',alerts:'التنبيهات',reviewerNote:'حساب مراجعة الدفع يشوف قسم مراجعة الدفع بس، من غير باقي الإعدادات.',ownerRole:'صاحبة المنصة',reviewerRole:'حساب مراجعة الدفع',fullAccess:'تحكم كامل في كل الأقسام',paymentsOnly:'مراجعة الدفع بس — لا فيديوهات ولا إعدادات ولا مفتاح',searchSub:'بحث بالبريد الإلكتروني',flagged:'معلّم عليه',rejectedReceipt:'إيصال مرفوض',save:'حفظ',saved:'اتحفظت التعديلات في المعاينة التجريبية',price:'السعر',toolCost:'تكلفة الاستخدام بالنقاط',on:'شغالة',off:'موقوفة',vodafone:'فودافون كاش — مصر',instapay:'إنستاباي — مصر',jordanPay:'طريقة الدفع — الأردن',enterNumber:'اكتبي الرقم هنا',payNumsNote:'الأرقام فاضية لحد ما تكتبيها بنفسك، وبتظهر للمشترك في صفحة الدفع بعد الحفظ.',provider:'المزوّد',providerPrimary:'المزوّد الحالي',providerBackup:'مزوّد بديل احتياطي',modelFor:'الموديل لكل باقة',modelEco:'الموديل الاقتصادي',modelStd:'الموديل الأقوى',modelStrong:'أقوى موديل متاح',usageCount:'مرات الاستخدام',creditsUsed:'النقاط المستخدمة',keyTestFail:'تجربة المفتاح فشلت — القديم فضل شغال زي ما هو',keyKeepNote:'المفتاح الجديد بيتجرب قبل الحفظ وبيظهر مخفي دايمًا. لو التجربة فشلت، القديم يفضل شغال.',socialLinks:'روابط السوشيال',facebook:'فيسبوك',instagram:'إنستجرام',uploadFile:'رفع ملف فيديو من جهازك (mp4 / webm)',orLink:'— أو رابط يوتيوب أو فيميو —',fileDemoNote:'في المعاينة التجريبية الملف بيشتغل على جهازك بس ومش بيتحفظ بعد قفل الصفحة. في النسخة النهائية بيترفع على المنصة.',edit:'تعديل',cancelEdit:'إلغاء التعديل',kindFile:'ملف مرفوع',kindLink:'رابط خارجي',currentMain:'الفيديو الرئيسي الحالي',saveMain:'حفظ الفيديو الرئيسي',decided:'دفعات اتراجعت',stApproved:'مقبولة',stRejected:'مرفوضة',stPending:'قيد المراجعة',demoCustomer:'عميل تجريبي',toolOff:'الأداة دي موقوفة حاليًا من لوحة التحكم',invalidVideo:'اختاري ملف mp4 أو webm، أو حطي رابط يوتيوب أو فيميو صحيح',needTitleSource:'اكتبي عنوان الفيديو وارفعي ملف أو حطي رابط',invalidUrl:'اكتبي رابط صحيح يبدأ بـ https://',overviewNote:'الإيرادات والمشتركون والدفعات واستخدام الذكاء الاصطناعي في شاشة واحدة.',paymentsNote:'وافقي بعد ما تتأكدي إن الفلوس وصلت. نفس صورة الإيصال ما تنفعش تتستخدم مرتين.',subscribersNote:'ابحثي بالبريد الإلكتروني واضغطي على المستخدم عشان تشوفي أدواته وتقدمه. مش كل المستخدمين ظاهرين مرة واحدة.',plansNote:'ضيفي باقة جديدة، وعدّلي اسم وسعر ونقاط كل باقة وشغّليها أو وقّفيها أو احذفيها. التعديل بيظهر في صفحة الباقات والدفع.',toolsNote:'كل أدوات المنصة هنا. ضيفي أداة جديدة، وعدّلي اسم ووصف وتكلفة كل أداة وشغّليها أو وقّفيها.',videosNote:'غيّري الفيديو الرئيسي، وافتحي أي أداة وضيفي لها فيديو أو أكتر ورتّبيهم وشغّليهم أو وقّفيهم.',aiNote:'غيّري المزوّد والمفتاح والموديل لكل باقة بنفسك، وشوفي الاستخدام والتكلفة التقديرية.',settingsNote:'كل إعدادات المنصة هنا: بيانات دخولك، الذكاء الاصطناعي، أرقام الدفع، الباقات والأدوات، الفيديوهات، وروابط السوشيال.',trialStatus:'تجربة مجانية',noDecided:'لسه مفيش دفعات اتراجعت',noSubs:'مفيش مشتركين مطابقين للبحث',alertLow:'تنبيه عند قرب انتهاء رصيد الذكاء الاصطناعي مفعّل في النسخة النهائية.',up:'لأعلى',down:'لأسفل',navPayments:'مراجعة الدفع',navVideos:'الفيديوهات',navAi:'الذكاء الاصطناعي',ownerLogin:'بيانات دخولك',username:'اسم المستخدم',currentPass:'كلمة السر الحالية',newPass:'كلمة السر الجديدة',confirmPass:'تأكيد كلمة السر الجديدة',credNote:'غيّري اسم المستخدم أو كلمة السر بتوع دخول لوحة التحكم. لازم كلمة السر الحالية، وسيبي الجديدة فاضية لو مش هتغيريها. في المعاينة كلمة السر مش بتتحفظ على الجهاز.',credErr:'اكتبي اسم مستخدم صحيح وكلمة السر الحالية، والجديدة ١٢ حرف على الأقل وزي التأكيد بالظبط',credSaved:'اتحفظت بيانات الدخول في المعاينة التجريبية',addPlan:'إضافة باقة جديدة',addTool:'إضافة أداة جديدة',planNameAr:'اسم الباقة بالعربي',planNameEn:'اسم الباقة بالإنجليزي',toolNameAr:'اسم الأداة بالعربي',toolNameEn:'اسم الأداة بالإنجليزي',toolDescAr:'وصف الأداة بالعربي',toolDescEn:'وصف الأداة بالإنجليزي',statusLbl:'الحالة',deletePlan:'حذف الباقة',deleteTool:'حذف الأداة',videosPerTool:'فيديوهات كل أداة',addVideoForTool:'إضافة فيديو للأداة دي',noToolVideos:'لسه مفيش فيديوهات للأداة دي',videoCount:'فيديو',needNames:'اكتبي الاسم بالعربي والإنجليزي',coreToolNote:'أدوات المنصة الأساسية بتتوقف من هنا، والحذف للأدوات اللي ضفتيها بنفسك',viewUser:'عرض',userTools:'الأدوات اللي استخدمها',timesUsed:'مرة',progressLbl:'التقدم',backUsers:'رجوع للمستخدمين',latestUsers:'أحدث المستخدمين',planToolsLbl:'أدوات الباقة'});
+Object.assign(T.en,{overview:'Overview',subscribers:'Subscribers',payNums:'Payment numbers',settings:'Settings',demoAdmin:'Demo preview — changes are saved on your device only',revenue:'Confirmed revenue',activeSubs:'active subscriptions',pendingPay:'Payments to review',aiUsage:'AI usage',estCost:'Estimated cost',usd:'USD',latestPay:'Latest payments',alerts:'Alerts',reviewerNote:'The payment reviewer account sees the payment review section only, without the other settings.',ownerRole:'Platform owner',reviewerRole:'Payment reviewer account',fullAccess:'Full control of every section',paymentsOnly:'Payment review only — no videos, settings or key',searchSub:'Search by email',flagged:'Flagged',rejectedReceipt:'Rejected receipt',save:'Save',saved:'Changes saved in the demo preview',price:'Price',toolCost:'Cost per use in credits',on:'On',off:'Off',vodafone:'Vodafone Cash — Egypt',instapay:'InstaPay — Egypt',jordanPay:'Payment method — Jordan',enterNumber:'Enter the number here',payNumsNote:'Numbers stay blank until you enter them yourself, then they appear on the checkout page after saving.',provider:'Provider',providerPrimary:'Current provider',providerBackup:'Backup provider',modelFor:'Model per plan',modelEco:'Economy model',modelStd:'Stronger model',modelStrong:'Strongest available model',usageCount:'Times used',creditsUsed:'Credits used',keyTestFail:'Key test failed — the old key keeps working as it was',keyKeepNote:'The new key is tested before saving and always shown masked. If the test fails, the old key keeps working.',socialLinks:'Social links',facebook:'Facebook',instagram:'Instagram',uploadFile:'Upload a video file from your device (mp4 / webm)',orLink:'— or a YouTube or Vimeo link —',fileDemoNote:'In this demo preview the file plays on your device only and is not kept after closing the page. In the final version it uploads to the platform.',edit:'Edit',cancelEdit:'Cancel edit',kindFile:'Uploaded file',kindLink:'External link',currentMain:'Current main video',saveMain:'Save main video',decided:'Reviewed payments',stApproved:'Approved',stRejected:'Rejected',stPending:'Under review',demoCustomer:'Demo customer',toolOff:'This tool is currently turned off from the admin dashboard',invalidVideo:'Choose an mp4 or webm file, or add a valid YouTube or Vimeo link',needTitleSource:'Enter a video title and upload a file or add a link',invalidUrl:'Enter a valid link starting with https://',overviewNote:'Revenue, subscribers, payments and AI usage on one screen.',paymentsNote:'Approve after confirming the money arrived. The same receipt image cannot be used twice.',subscribersNote:'Search by email and click a user to see their tools and progress. Not every user is shown at once.',plansNote:'Add a new plan, edit each plan name, price and credits, switch it on or off, or delete it. Changes appear on the plans and checkout pages.',toolsNote:'Every platform tool is here. Add a new tool, edit each tool name, description and cost, and switch it on or off.',videosNote:'Change the main video, open any tool and add one or more videos, then reorder and switch them on or off.',aiNote:'Change the provider, key and model per plan yourself, and see usage and estimated cost.',settingsNote:'Every platform setting here: your sign-in, AI, payment numbers, plans and tools, videos, and social links.',trialStatus:'Free trial',noDecided:'No payments reviewed yet',noSubs:'No subscribers match the search',alertLow:'Low AI balance alerts are enabled in the final version.',up:'Move up',down:'Move down',navPayments:'Payment review',navVideos:'Videos',navAi:'AI',ownerLogin:'Your sign-in details',username:'Username',currentPass:'Current password',newPass:'New password',confirmPass:'Confirm new password',credNote:'Change the dashboard username or password. Your current password is required; leave the new one empty to keep it. In this preview the password is not stored on your device.',credErr:'Enter a valid username and your current password; a new password must be 12+ characters and match the confirmation',credSaved:'Sign-in details saved in the demo preview',addPlan:'Add a new plan',addTool:'Add a new tool',planNameAr:'Plan name in Arabic',planNameEn:'Plan name in English',toolNameAr:'Tool name in Arabic',toolNameEn:'Tool name in English',toolDescAr:'Tool description in Arabic',toolDescEn:'Tool description in English',statusLbl:'Status',deletePlan:'Delete plan',deleteTool:'Delete tool',videosPerTool:'Videos for each tool',addVideoForTool:'Add a video for this tool',noToolVideos:'No videos for this tool yet',videoCount:'videos',needNames:'Enter the name in Arabic and English',coreToolNote:'Core platform tools are switched off here; delete is for tools you added yourself',viewUser:'View',userTools:'Tools they used',timesUsed:'times',progressLbl:'Progress',backUsers:'Back to users',latestUsers:'Latest users',planToolsLbl:'Plan tools'});
 
 const KEY='sellora-demo-v2';
-function defState(){return{lang:'ar',theme:'light',user:null,credits:600,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},subscribers:[{id:'s1',nameAr:'مشترك أ',nameEn:'Subscriber A',plan:'pro',credits:420,status:'active'},{id:'s2',nameAr:'مشترك ب',nameEn:'Subscriber B',plan:'starter',credits:90,status:'active'},{id:'s3',nameAr:'مشترك ج',nameEn:'Subscriber C',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt'},{id:'s4',nameAr:'مشترك د',nameEn:'Subscriber D',plan:'pro',credits:575,status:'active'}]};}
+function defState(){return{lang:'ar',theme:'light',user:null,credits:600,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},customPlans:[],deletedPlans:[],customTools:[],planTools:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},owner:{username:'owner'},subscribers:[{id:'s1',nameAr:'مشترك أ',nameEn:'Subscriber A',email:'a@example.com',plan:'pro',credits:420,status:'active',used:[['analysis-identity',5],['caption-generator',12],['marketing-plan',2]]},{id:'s2',nameAr:'مشترك ب',nameEn:'Subscriber B',email:'b@example.com',plan:'starter',credits:90,status:'active',used:[['brand-naming',3]]},{id:'s3',nameAr:'مشترك ج',nameEn:'Subscriber C',email:'c@example.com',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt',used:[['ai-assistant',2]]},{id:'s4',nameAr:'مشترك د',nameEn:'Subscriber D',email:'d@example.com',plan:'pro',credits:575,status:'active',used:[['landing-content',4],['ad-creative',6]]}]};}
 function normalize(s){
  const d=defState();s=Object.assign({},d,s&&typeof s==='object'?s:{});
  const oldApi=s.api||{};s.api=Object.assign({},d.api,oldApi);s.api.models=Object.assign({},d.api.models,oldApi.models||{});
  if(!s.api.provider)s.api.provider='primary';
  s.paymentNumbers=Object.assign({},d.paymentNumbers,s.paymentNumbers||{});
  s.social=Object.assign({},d.social,s.social||{});
+ s.owner=Object.assign({},d.owner,s.owner||{}); if(!s.owner.username)s.owner.username='owner';
  s.planOverrides=s.planOverrides&&typeof s.planOverrides==='object'?s.planOverrides:{};
  s.toolOverrides=s.toolOverrides&&typeof s.toolOverrides==='object'?s.toolOverrides:{};
+ if(!Array.isArray(s.customPlans))s.customPlans=[];
+ if(!Array.isArray(s.deletedPlans))s.deletedPlans=[];
+ if(!Array.isArray(s.customTools))s.customTools=[];
+ if(!s.planTools||typeof s.planTools!=='object')s.planTools={};
+ const legacyTool={brand:'brand-naming',caption:'caption-generator',marketing:'marketing-plan',identity:'analysis-identity',content:'landing-content',ads:'ad-creative',landing:'landing-content',script:'script-writer',assistant:'ai-assistant'};
  if(!Array.isArray(s.subscribers))s.subscribers=d.subscribers;
+ s.subscribers.forEach((x,i)=>{const dd=d.subscribers[i]||{};if(!x.email)x.email=dd.email||'';if(!Array.isArray(x.used))x.used=dd.used||[];});
  if(!Array.isArray(s.videos))s.videos=[];if(!Array.isArray(s.payments))s.payments=d.payments;if(!Array.isArray(s.history))s.history=[];
- s.videos.forEach((v,i)=>{if(!v.id)v.id='v'+(i+1)+'-'+(v.tool||'main');if(!v.kind)v.kind='link';});
+ s.videos.forEach((v,i)=>{if(!v.id)v.id='v'+(i+1)+'-'+(v.tool||'main');if(!v.kind)v.kind='link';if(legacyTool[v.tool])v.tool=legacyTool[v.tool];if(v.active===undefined)v.active=true;});
+ (s.history||[]).forEach(h=>{if(legacyTool[h.tool])h.tool=legacyTool[h.tool];});
  return s;
 }
 function state(){try{return normalize(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){return defState();}}
 function save(s){localStorage.setItem(KEY,JSON.stringify(s));}
 let S=state();const L=()=>S.lang;const t=k=>T[L()][k]||k;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const effTool=x=>Object.assign({},x,{enabled:true},(S.toolOverrides||{})[x.id]||{});
-const effPlan=p=>Object.assign({},p,(S.planOverrides||{})[p.id]||{});
-const tool=id=>effTool(TOOLS.find(x=>x.id===id)||TOOLS[0]);
-const plan=id=>effPlan(PLANS.find(x=>x.id===id)||PLANS[1]);
-const toolsList=all=>TOOLS.map(effTool).filter(x=>all||x.enabled!==false);
-const plansList=()=>PLANS.map(effPlan);
+const allToolsRaw=()=>TOOLS.concat(S.customTools||[]);
+const allPlansRaw=()=>PLANS.concat(S.customPlans||[]).filter(p=>!(S.deletedPlans||[]).includes(p.id));
+const effTool=x=>{const o=(S.toolOverrides||{})[x.id]||{};const r=Object.assign({},x,{enabled:true},o);
+ if(o.nameAr||o.descAr)r.ar=[o.nameAr||x.ar[0],o.descAr!==undefined?o.descAr:x.ar[1]];
+ if(o.nameEn||o.descEn)r.en=[o.nameEn||x.en[0],o.descEn!==undefined?o.descEn:x.en[1]];
+ return r;};
+const effPlan=p=>Object.assign({active:true},p,(S.planOverrides||{})[p.id]||{});
+const tool=id=>effTool(allToolsRaw().find(x=>x.id===id)||TOOLS[0]);
+const plan=id=>effPlan(allPlansRaw().find(x=>x.id===id)||PLANS[1]);
+const toolsList=all=>allToolsRaw().map(effTool).filter(x=>all||x.enabled!==false);
+const plansList=all=>allPlansRaw().map(effPlan).filter(p=>all||p.active!==false);
+const PLAN_TOOL_DEFAULTS={starter:["analysis-identity","landing-content","product-source","profit-calculator","social-media","ai-assistant","legal-pages","brand-naming","visual-identity","script-writer","caption-generator","external-tools"],pro:["analysis-identity","landing-content","product-source","profit-calculator","social-media","marketing-plan","ad-creative","ai-assistant","legal-pages","brand-naming","visual-identity","website-construction","social-integration","build-my-version","daily-funnel","monthly-goal-planner","script-writer","caption-generator","reels-studio","content-rewriter","qa-generator","idea-lab","trends-tracker","external-tools","content-calendar","offer-builder","booking-page-content","review-replies"],growth:null};
+const planToolIds=id=>{const saved=(S.planTools||{})[id];if(Array.isArray(saved))return saved;
+ if(id==='growth')return TOOLS.map(x=>x.id);return (PLAN_TOOL_DEFAULTS[id]||PLAN_TOOL_DEFAULTS.starter).slice();};
+function savePlanTools(id,ids){
+ if(!ids)ids=Array.from(document.querySelectorAll('.plantool-'+id+':checked')).map(el=>el.value);
+ S.planTools[id]=ids.slice();save(S);renderAdmin();msg('m',t('saved'),true);return true;
+}
 const custName=c=>c==='Demo Customer'?t('demoCustomer'):c;
 const usageStats=()=>{const h=S.history||[];const used=h.reduce((a,x)=>a+(Number(x.cost)||0),0);return{count:h.length,credits:used,cost:(used*0.02).toFixed(2)};};
 const num=n=>L()==='ar'?Number(n).toLocaleString('ar-EG'):String(n);
@@ -120,7 +165,7 @@ function initTool(){
  document.getElementById('toolTitle').textContent=x[L()][0];
  document.getElementById('toolDesc').textContent=x[L()][1]+' · '+num(x.cost)+' '+t('pts')+(x.enabled===false?' · '+t('toolOff'):'');
  document.getElementById('bal').textContent=num(S.credits);
- const vids=S.videos.filter(v=>v.tool===id&&resolveVideoUrl(v));
+ const vids=S.videos.filter(v=>v.tool===id&&v.active!==false&&resolveVideoUrl(v));
  document.getElementById('toolVids').innerHTML=vids.length?vids.map(v=>`<div class="card"><b>${esc(v.title)}</b><div class="video" style="margin-top:14px">${videoEmbed(resolveVideoUrl(v))}</div></div>`).join(''):`<div class="card"><b>${t('watch')}</b><div class="video" style="margin-top:14px">${videoEmbed(mainVideo())}</div></div>`;
  window._tool=x;
 }
@@ -160,13 +205,13 @@ function initTutorials(){
  chrome('video');
  document.getElementById('mainVideo').innerHTML=videoEmbed(mainVideo());
  document.getElementById('toolVids').innerHTML=toolsList().map(x=>{
-   const vids=S.videos.filter(v=>v.tool===x.id);
+   const vids=S.videos.filter(v=>v.tool===x.id&&v.active!==false);
    return `<div class="card"><span class="icon">${x.icon}</span><b>${x[L()][0]}</b><p>${vids.length?num(vids.length)+' '+(L()==='ar'?'فيديو شرح':'explainer videos'):t('watch')}</p><a class="ghost" href="tool.html?id=${x.id}">${t('useTool')}</a></div>`;
  }).join('');
 }
 /* admin v2 — demo preview only, everything saved in localStorage */
 const ADMIN_SECTIONS=[['overview','overview'],['payments','navPayments'],['subscribers','subscribers'],['plans','plans'],['tools','tools'],['videos','navVideos'],['paynums','payNums'],['ai','navAi'],['settings','settings']];
-let adminSection='overview',adminVideoTool='brand',editingVideo=null;
+let adminSection='overview',adminVideoTool='analysis-identity',editingVideo=null;
 function initAdmin(){
  chrome('');
  const h=(location.hash||'').replace('#','');
@@ -188,7 +233,7 @@ function renderAdmin(){
  main.innerHTML=builders[adminSection]();
  if(adminSection==='payments'||adminSection==='overview')renderPayments();
  if(adminSection==='subscribers')renderSubList('');
- if(adminSection==='videos')renderVideos();
+ if(adminSection==='videos'||adminSection==='settings')renderVideos();
 }
 function paymentRow(p,actions){
  const st=p.status==='approved'?t('stApproved'):p.status==='rejected'?t('stRejected'):t('stPending');
@@ -225,58 +270,182 @@ function decide(id,ok){
  }
  save(S);renderAdmin();msg('m',ok?t('approved'):t('rejected'),ok);
 }
+let adminUserDetail=null;
 function subscribersHtml(){
+ if(adminUserDetail){
+   const x=S.subscribers.find(u=>u.id===adminUserDetail);
+   if(x){
+     const used=x.used||[];const total=toolsList(true).length;
+     const runs=used.reduce((a,u)=>a+u[1],0);
+     return `<h2>${t('subscribers')}</h2>${adminHead('subscribersNote')}
+     <div class="panel admin-panel"><div class="ptop"><b>${esc(L()==='ar'?x.nameAr:x.nameEn)}</b>
+     <button class="ghost" onclick="adminUserDetail=null;renderAdmin()">${t('backUsers')}</button></div>
+     <p class="admin-note" dir="ltr">${esc(x.email||'')}</p>
+     <p class="admin-note">${x.plan?plan(x.plan)[L()]:t('trialStatus')} · ${num(x.credits)} ${t('pts')}</p>
+     <p class="admin-note">${t('progressLbl')}: ${num(used.length)}/${num(total)} · ${num(runs)} ${t('usageCount')}</p>
+     <div class="ptop" style="margin-top:16px"><b>${t('userTools')}</b></div>
+     ${used.length?used.map(u=>`<div class="row"><span><b>${esc(tool(u[0])[L()][0])}</b></span><span class="pts">${num(u[1])} ${t('timesUsed')}</span></div>`).join(''):`<p class="sub">${t('noHistory')}</p>`}
+     </div>`;
+   }
+ }
  return `<h2>${t('subscribers')}</h2>${adminHead('subscribersNote')}
- <div class="panel admin-panel"><label>${t('searchSub')}</label><input id="subSearch" oninput="renderSubList(this.value)" placeholder="${t('searchSub')}"><div id="subList"></div></div>
- <div class="panel admin-panel"><div class="ptop"><b>${t('settings')}</b></div>
- <div class="row"><span><b>${t('ownerRole')}</b><small>${t('fullAccess')}</small></span></div>
- <div class="row"><span><b>${t('reviewerRole')}</b><small>${t('paymentsOnly')}</small></span></div></div>`;
+ <div class="panel admin-panel"><label>${t('searchSub')}</label><input id="subSearch" dir="ltr" oninput="renderSubList(this.value)" placeholder="name@example.com">
+ <div class="ptop" style="margin-top:16px"><b>${t('latestUsers')}</b></div><div id="subList"></div></div>`;
 }
 function renderSubList(q){
  const el=document.getElementById('subList');if(!el)return;
  q=String(q||'').trim().toLowerCase();
- const list=S.subscribers.filter(x=>!q||(x.nameAr+' '+x.nameEn).toLowerCase().includes(q));
+ const list=S.subscribers.filter(x=>!q||String(x.email||'').toLowerCase().includes(q)).slice(0,q?20:10);
  el.innerHTML=list.length?list.map(x=>{
    const name=L()==='ar'?x.nameAr:x.nameEn;
    const st=x.status==='flagged'?`<span class="badge badge-flag">${t('flagged')} — ${t(x.flag||'rejectedReceipt')}</span>`:`<span class="badge">${t('active')}</span>`;
-   return `<div class="row"><span><b>${esc(name)}</b><small>${x.plan?plan(x.plan)[L()]:t('trialStatus')} · ${num(x.credits)} ${t('pts')}</small></span>${st}</div>`;
+   return `<div class="row"><span><b>${esc(name)}</b><small dir="ltr">${esc(x.email||'')}</small><small>${x.plan?plan(x.plan)[L()]:t('trialStatus')} · ${num(x.credits)} ${t('pts')}</small></span>
+   <span class="admin-actions">${st}<button class="btn" onclick="adminUserDetail='${x.id}';renderAdmin()">${t('viewUser')}</button></span></div>`;
  }).join(''):`<p class="sub">${t('noSubs')}</p>`;
 }
-function plansAdminHtml(){
- return `<h2>${t('plans')}</h2>${adminHead('plansNote')}<div class="admin-grid">`+plansList().map(p=>`
- <div class="card admin-card"><b>${p[L()]}</b>
+function plansAdminHtml(embedded){
+ const activeSel=(id,val)=>`<label>${t('statusLbl')}</label><select id="${id}"><option value="1" ${val!==false?'selected':''}>${t('on')}</option><option value="0" ${val===false?'selected':''}>${t('off')}</option></select>`;
+ return `${embedded?`<h3 class="admin-h3">${t('plans')}</h3><p class="admin-note">${t('plansNote')}</p>`:`<h2>${t('plans')}</h2>${adminHead('plansNote')}`}
+ <div class="panel admin-panel"><div class="ptop"><b>${t('addPlan')}</b></div>
+ <label>${t('planNameAr')}</label><input id="newplan-ar">
+ <label>${t('planNameEn')}</label><input id="newplan-en">
+ <label>${t('price')} (${t('egp')})</label><input id="newplan-price" type="number" min="0" inputmode="numeric">
+ <label>${t('planCredits')}</label><input id="newplan-credits" type="number" min="1" inputmode="numeric" value="300">
+ ${activeSel('newplan-active',true)}
+ <button class="btn admin-save" onclick="addPlan()">${t('addPlan')}</button></div>
+ <div class="admin-grid">`+plansList(true).map(p=>`
+ <div class="card admin-card"><b>${esc(p[L()])}</b>
+ <label>${t('planNameAr')}</label><input id="planar-${p.id}" value="${esc(p.ar)}">
+ <label>${t('planNameEn')}</label><input id="planen-${p.id}" value="${esc(p.en)}">
  <label>${t('price')} (${t('egp')})</label><input id="price-${p.id}" type="number" min="0" inputmode="numeric" value="${p.price}">
  <label>${t('planCredits')}</label><input id="credits-${p.id}" type="number" min="1" inputmode="numeric" value="${p.credits}">
- <button class="btn admin-save" onclick="savePlan('${p.id}')">${t('save')}</button></div>`).join('')+`</div>`;
+ ${activeSel('planactive-'+p.id,p.active)}
+ <button class="btn admin-save" onclick="savePlan('${p.id}')">${t('save')}</button>
+ <details class="admin-tool-details"><summary><b>${t('planToolsLbl')} (${num(planToolIds(p.id).length)})</b></summary>
+ ${toolsList(true).map(x=>`<label class="admin-switch"><input type="checkbox" class="plantool-${p.id}" value="${x.id}" ${planToolIds(p.id).includes(x.id)?'checked':''}><span>${esc(x[L()][0])}</span></label>`).join('')}
+ <button class="btn admin-save" onclick="savePlanTools('${p.id}')">${t('save')}</button></details>
+ <button class="ghost admin-save" onclick="deletePlan('${p.id}')">${t('deletePlan')}</button></div>`).join('')+`</div>`;
 }
-function savePlan(id,price,credits){
- if(price===undefined){price=Number(document.getElementById('price-'+id).value);credits=Number(document.getElementById('credits-'+id).value);}
- price=Math.round(Number(price));credits=Math.round(Number(credits));
- if(!isFinite(price)||!isFinite(credits)||price<0||credits<1){msg('m',t('fill'),false);return false;}
- S.planOverrides[id]={price:price,credits:credits};save(S);renderAdmin();msg('m',t('saved'),true);return true;
+function addPlan(data){
+ const d=data||{ar:document.getElementById('newplan-ar').value.trim(),en:document.getElementById('newplan-en').value.trim(),
+   price:Number(document.getElementById('newplan-price').value||0),credits:Number(document.getElementById('newplan-credits').value),
+   active:document.getElementById('newplan-active').value==='1'};
+ if(!String(d.ar||'').trim()||!String(d.en||'').trim()){msg('m',t('needNames'),false);return false;}
+ const price=Math.round(Number(d.price)||0),credits=Math.round(Number(d.credits));
+ if(price<0||!isFinite(credits)||credits<1){msg('m',t('fill'),false);return false;}
+ const id='plan-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ S.customPlans.push({id:id,ar:String(d.ar).trim(),en:String(d.en).trim(),price:price,credits:credits,active:d.active!==false});
+ save(S);renderAdmin();msg('m',t('saved'),true);return id;
 }
-function toolsAdminHtml(){
- return `<h2>${t('tools')}</h2>${adminHead('toolsNote')}<div class="panel admin-panel">`+toolsList(true).map(x=>`
- <div class="row admin-tool-row"><span><b>${x[L()][0]}</b><small>${x.enabled===false?t('off'):t('on')}</small></span>
- <span class="admin-tool-edit"><label>${t('toolCost')}</label><input id="cost-${x.id}" type="number" min="0" inputmode="numeric" value="${x.cost}">
+function deletePlan(id){
+ S.customPlans=(S.customPlans||[]).filter(p=>p.id!==id);
+ if(!S.deletedPlans.includes(id))S.deletedPlans.push(id);
+ delete S.planOverrides[id];
+ save(S);renderAdmin();msg('m',t('saved'),true);return true;
+}
+function savePlan(id,price,credits,data){
+ if(data===undefined&&price!==undefined&&typeof price==='object'){data=price;price=undefined;}
+ if(price===undefined){
+   const d=data||{ar:document.getElementById('planar-'+id).value.trim(),en:document.getElementById('planen-'+id).value.trim(),
+     price:Number(document.getElementById('price-'+id).value),credits:Number(document.getElementById('credits-'+id).value),
+     active:document.getElementById('planactive-'+id).value==='1'};
+   if(!String(d.ar||'').trim()||!String(d.en||'').trim()){msg('m',t('needNames'),false);return false;}
+   price=Math.round(Number(d.price));credits=Math.round(Number(d.credits));
+   if(!isFinite(price)||!isFinite(credits)||price<0||credits<1){msg('m',t('fill'),false);return false;}
+   S.planOverrides[id]={ar:String(d.ar).trim(),en:String(d.en).trim(),price:price,credits:credits,active:d.active!==false};
+ }else{
+   price=Math.round(Number(price));credits=Math.round(Number(credits));
+   if(!isFinite(price)||!isFinite(credits)||price<0||credits<1){msg('m',t('fill'),false);return false;}
+   S.planOverrides[id]=Object.assign({},S.planOverrides[id],{price:price,credits:credits});
+ }
+ save(S);renderAdmin();msg('m',t('saved'),true);return true;
+}
+function toolsAdminHtml(embedded){
+ const list=toolsList(true);
+ return `${embedded?`<h3 class="admin-h3">${t('tools')} (${num(list.length)})</h3><p class="admin-note">${t('toolsNote')}</p>`:`<h2>${t('tools')} (${num(list.length)})</h2>${adminHead('toolsNote')}`}
+ <div class="panel admin-panel"><div class="ptop"><b>${t('addTool')}</b></div>
+ <label>${t('toolNameAr')}</label><input id="newtool-ar">
+ <label>${t('toolNameEn')}</label><input id="newtool-en">
+ <label>${t('toolDescAr')}</label><input id="newtool-descar">
+ <label>${t('toolDescEn')}</label><input id="newtool-descen">
+ <label>${t('toolCost')}</label><input id="newtool-cost" type="number" min="0" inputmode="numeric" value="10">
+ <label class="admin-switch"><input id="newtool-on" type="checkbox" checked><span>${t('on')} / ${t('off')}</span></label>
+ <button class="btn admin-save" onclick="addTool()">${t('addTool')}</button>
+ <p class="admin-note">${t('coreToolNote')}</p></div>
+ <div class="panel admin-panel">`+list.map(x=>{
+  const custom=(S.customTools||[]).some(c=>c.id===x.id);
+  return `<details class="admin-tool-details"><summary><b>${esc(x[L()][0])}</b> · ${num(x.cost)} ${t('pts')} · ${x.enabled===false?t('off'):t('on')}</summary>
+ <label>${t('toolNameAr')}</label><input id="toolar-${x.id}" value="${esc(x.ar[0])}">
+ <label>${t('toolNameEn')}</label><input id="toolen-${x.id}" value="${esc(x.en[0])}">
+ <label>${t('toolDescAr')}</label><input id="tooldescar-${x.id}" value="${esc(x.ar[1])}">
+ <label>${t('toolDescEn')}</label><input id="tooldescen-${x.id}" value="${esc(x.en[1])}">
+ <label>${t('toolCost')}</label><input id="cost-${x.id}" type="number" min="0" inputmode="numeric" value="${x.cost}">
  <label class="admin-switch"><input id="on-${x.id}" type="checkbox" ${x.enabled===false?'':'checked'}><span>${t('on')} / ${t('off')}</span></label>
- <button class="btn" onclick="saveTool('${x.id}')">${t('save')}</button></span></div>`).join('')+`</div>`;
+ <div class="admin-actions" style="margin-top:14px"><button class="btn" onclick="saveTool('${x.id}')">${t('save')}</button>${custom?`<button class="ghost" onclick="deleteTool('${x.id}')">${t('deleteTool')}</button>`:''}</div>
+ </details>`;}).join('')+`</div>`;
 }
-function saveTool(id,cost,enabled){
- if(cost===undefined){cost=Number(document.getElementById('cost-'+id).value);enabled=document.getElementById('on-'+id).checked;}
- cost=Math.round(Number(cost));
+function addTool(data){
+ const d=data||{ar:document.getElementById('newtool-ar').value.trim(),en:document.getElementById('newtool-en').value.trim(),
+   descAr:document.getElementById('newtool-descar').value.trim(),descEn:document.getElementById('newtool-descen').value.trim(),
+   cost:Number(document.getElementById('newtool-cost').value),enabled:document.getElementById('newtool-on').checked};
+ if(!String(d.ar||'').trim()||!String(d.en||'').trim()){msg('m',t('needNames'),false);return false;}
+ const cost=Math.round(Number(d.cost));
  if(!isFinite(cost)||cost<0){msg('m',t('fill'),false);return false;}
- S.toolOverrides[id]={cost:cost,enabled:!!enabled};save(S);renderAdmin();msg('m',t('saved'),true);return true;
+ const id='tool-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+ S.customTools.push({id:id,icon:'✦',cost:cost,enabled:d.enabled!==false,
+   ar:[String(d.ar).trim(),String(d.descAr||'')],en:[String(d.en).trim(),String(d.descEn||'')]});
+ save(S);renderAdmin();msg('m',t('saved'),true);return id;
+}
+function deleteTool(id){
+ const before=(S.customTools||[]).length;
+ S.customTools=(S.customTools||[]).filter(x=>x.id!==id);
+ if(S.customTools.length===before)return false;
+ S.videos=S.videos.filter(v=>v.tool!==id);
+ delete S.toolOverrides[id];
+ save(S);renderAdmin();msg('m',t('saved'),true);return true;
+}
+function saveTool(id,cost,enabled,data){
+ if(data===undefined&&cost!==undefined&&typeof cost==='object'){data=cost;cost=undefined;}
+ if(cost===undefined){
+   const d=data||{nameAr:document.getElementById('toolar-'+id).value.trim(),nameEn:document.getElementById('toolen-'+id).value.trim(),
+     descAr:document.getElementById('tooldescar-'+id).value.trim(),descEn:document.getElementById('tooldescen-'+id).value.trim(),
+     cost:Number(document.getElementById('cost-'+id).value),enabled:document.getElementById('on-'+id).checked};
+   if(!String(d.nameAr||'').trim()||!String(d.nameEn||'').trim()){msg('m',t('needNames'),false);return false;}
+   cost=Math.round(Number(d.cost));
+   if(!isFinite(cost)||cost<0){msg('m',t('fill'),false);return false;}
+   S.toolOverrides[id]={cost:cost,enabled:d.enabled!==false,nameAr:String(d.nameAr).trim(),nameEn:String(d.nameEn).trim(),
+     descAr:String(d.descAr||''),descEn:String(d.descEn||'')};
+ }else{
+   cost=Math.round(Number(cost));
+   if(!isFinite(cost)||cost<0){msg('m',t('fill'),false);return false;}
+   S.toolOverrides[id]=Object.assign({},S.toolOverrides[id],{cost:cost,enabled:!!enabled});
+ }
+ save(S);renderAdmin();msg('m',t('saved'),true);return true;
 }
 function videoRow(v){
  const kind=v.kind==='file'?t('kindFile')+(v.fileName?' · '+esc(v.fileName):''):t('kindLink');
  const preview=resolveVideoUrl(v)?`<div class="video admin-video">${videoEmbed(resolveVideoUrl(v))}</div>`:`<p class="admin-note">${t('fileDemoNote')}</p>`;
  return `<div class="admin-vid"><div class="row"><span><b>${esc(v.title)}</b><small>${v.tool==='main'?t('mainVideo'):tool(v.tool)[L()][0]} · ${kind}</small></span>
- <span class="admin-actions"><button class="ghost" aria-label="${t('up')}" onclick="moveVideo('${v.id}',-1)">↑</button><button class="ghost" aria-label="${t('down')}" onclick="moveVideo('${v.id}',1)">↓</button>${v.tool!=='main'?`<button class="ghost" onclick="editVideo('${v.id}')">${t('edit')}</button>`:''}<button class="ghost" onclick="delVideo('${v.id}')">${t('del')}</button></span></div>${preview}</div>`;
+ <span class="admin-actions"><button class="ghost" aria-label="${t('up')}" onclick="moveVideo('${v.id}',-1)">↑</button><button class="ghost" aria-label="${t('down')}" onclick="moveVideo('${v.id}',1)">↓</button><button class="ghost" onclick="toggleVideo('${v.id}')">${v.active===false?t('off'):t('on')}</button>${v.tool!=='main'?`<button class="ghost" onclick="editVideo('${v.id}')">${t('edit')}</button>`:''}<button class="ghost" onclick="delVideo('${v.id}')">${t('del')}</button></span></div>${preview}</div>`;
 }
-function videosHtml(){
+function videosHtml(embedded){
  const main=S.videos.find(v=>v.tool==='main');
- return `<h2>${t('navVideos')}</h2>${adminHead('videosNote')}
+ const toolSection=x=>{
+   const list=S.videos.filter(v=>v.tool===x.id);
+   const editing=editingVideo&&list.some(v=>v.id===editingVideo);
+   return `<details class="admin-tool-details" ${adminVideoTool===x.id&&editing?'open':''}>
+   <summary><b>${esc(x[L()][0])}</b> (${num(list.length)} ${t('videoCount')})</summary>
+   ${list.length?list.map(videoRow).join(''):`<p class="sub">${t('noToolVideos')}</p>`}
+   <label>${t('vTitle')}</label><input id="vt-${x.id}">
+   <label>${t('uploadFile')}</label><input id="vf-${x.id}" type="file" accept="video/mp4,video/webm,.mp4,.webm">
+   <p class="admin-or">${t('orLink')}</p>
+   <label>${t('vUrl')}</label><input id="vu-${x.id}" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
+   <label class="admin-switch"><input id="va-${x.id}" type="checkbox" checked><span>${t('on')} / ${t('off')}</span></label>
+   <p class="admin-note">${t('fileDemoNote')}</p>
+   <div class="admin-actions" style="margin-top:14px"><button class="btn" onclick="addVideoForTool('${x.id}')">${editing?t('save'):t('addVideoForTool')}</button>${editing?`<button class="ghost" onclick="editingVideo=null;renderAdmin()">${t('cancelEdit')}</button>`:''}</div>
+   </details>`;
+ };
+ return `${embedded?`<h3 class="admin-h3">${t('navVideos')}</h3><p class="admin-note">${t('videosNote')}</p>`:`<h2>${t('navVideos')}</h2>${adminHead('videosNote')}`}
  <div class="panel admin-panel"><div class="ptop"><b>${t('mainVideo')}</b><span class="badge">${t('home')}</span></div>
  ${main?videoRow(main):`<div class="video admin-video">${videoEmbed('video.mp4')}</div>`}
  <label>${t('vTitle')}</label><input id="mvTitle" value="${main?esc(main.title):''}">
@@ -285,20 +454,22 @@ function videosHtml(){
  <label>${t('vUrl')}</label><input id="mvUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." value="${main&&main.kind!=='file'?esc(main.url||''):''}">
  <p class="admin-note">${t('fileDemoNote')}</p>
  <button class="btn admin-save" onclick="saveMainVideo()">${t('saveMain')}</button></div>
- <div class="panel admin-panel"><div class="ptop"><b>${t('toolVideos')}</b></div>
- <label>${t('vTool')}</label><select id="vTool" onchange="adminVideoTool=this.value;editingVideo=null;renderAdmin()">${toolsList(true).map(x=>`<option value="${x.id}" ${x.id===adminVideoTool?'selected':''}>${x[L()][0]}</option>`).join('')}</select>
- <div id="vidList"></div>
- <label>${t('vTitle')}</label><input id="vTitle">
- <label>${t('uploadFile')}</label><input id="vFile" type="file" accept="video/mp4,video/webm,.mp4,.webm">
- <p class="admin-or">${t('orLink')}</p>
- <label>${t('vUrl')}</label><input id="vUrl" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
- <p class="admin-note">${t('fileDemoNote')}</p>
- <div class="admin-actions" style="margin-top:18px"><button class="btn" onclick="addVideo()">${editingVideo?t('save'):t('addVideo')}</button>${editingVideo?`<button class="ghost" onclick="editingVideo=null;renderAdmin()">${t('cancelEdit')}</button>`:''}</div></div>`;
+ <div class="panel admin-panel"><div class="ptop"><b>${t('videosPerTool')}</b><span class="badge">${num(toolsList(true).length)}</span></div>
+ ${toolsList(true).map(toolSection).join('')}</div>`;
 }
-function renderVideos(){
- const el=document.getElementById('vidList');if(!el)return;
- const list=S.videos.filter(v=>v.tool===adminVideoTool);
- el.innerHTML=list.length?list.map(videoRow).join(''):`<p class="sub">${t('watch')}</p>`;
+function renderVideos(){/* grouped per-tool list renders inside videosHtml */}
+function addVideoForTool(toolId){
+ adminVideoTool=toolId;
+ const fileEl=document.getElementById('vf-'+toolId);
+ return addVideo({tool:toolId,title:document.getElementById('vt-'+toolId).value.trim(),
+   url:document.getElementById('vu-'+toolId).value.trim(),
+   file:fileEl&&fileEl.files?fileEl.files[0]:null,
+   active:document.getElementById('va-'+toolId).checked});
+}
+function toggleVideo(id){
+ const v=S.videos.find(x=>x.id===id);if(!v)return false;
+ v.active=v.active===false?true:false;
+ save(S);renderAdmin();msg('m',t('saved'),true);return true;
 }
 function readVideoForm(prefix){
  const fileEl=document.getElementById(prefix+'File');
@@ -339,18 +510,18 @@ function addVideo(data){
  if(!form.title){msg('m',t('needTitleSource'),false);return false;}
  let entry=editingVideo?S.videos.find(v=>v.id===editingVideo):null;
  const isNew=!entry;
- if(isNew)entry={id:'v'+Date.now(),tool:toolId,title:form.title,kind:'link',url:''};
+ if(isNew)entry={id:'v'+Date.now()+'-'+Math.random().toString(36).slice(2,7),tool:toolId,title:form.title,kind:'link',url:''};
  const r=applyVideoSource(entry,form,!isNew);
  if(r!=='ok'){msg('m',r==='invalid'?t('invalidVideo'):t('needTitleSource'),false);return false;}
- entry.title=form.title;entry.tool=toolId;
+ entry.title=form.title;entry.tool=toolId;if(form.active!==undefined)entry.active=!!form.active;else if(entry.active===undefined)entry.active=true;
  if(isNew)S.videos.push(entry);
  editingVideo=null;save(S);renderAdmin();msg('m',t('saved'),true);return true;
 }
 function editVideo(id){
  const v=S.videos.find(x=>x.id===id);if(!v)return;
  editingVideo=id;adminVideoTool=v.tool;renderAdmin();
- const title=document.getElementById('vTitle'),url=document.getElementById('vUrl');
- if(title)title.value=v.title;if(url)url.value=v.kind==='file'?'':(v.url||'');
+ const title=document.getElementById('vt-'+v.tool),url=document.getElementById('vu-'+v.tool),act=document.getElementById('va-'+v.tool);
+ if(title)title.value=v.title;if(url)url.value=v.kind==='file'?'':(v.url||'');if(act)act.checked=v.active!==false;
 }
 function delVideo(id){
  let i=typeof id==='number'?id:S.videos.findIndex(v=>v.id===id);
@@ -368,10 +539,10 @@ function moveVideo(id,dir){
  const tmp=S.videos[i];S.videos[i]=S.videos[j];S.videos[j]=tmp;
  save(S);renderAdmin();
 }
-function payNumsHtml(){
+function payNumsHtml(embedded){
  const pn=S.paymentNumbers||{};
  const field=(id,label,val)=>`<label>${label}</label><input id="pn-${id}" dir="ltr" inputmode="tel" placeholder="${t('enterNumber')}" value="${esc(val||'')}">`;
- return `<h2>${t('payNums')}</h2>${adminHead('payNumsNote')}
+ return `${embedded?`<h3 class="admin-h3">${t('payNums')}</h3><p class="admin-note">${t('payNumsNote')}</p>`:`<h2>${t('payNums')}</h2>${adminHead('payNumsNote')}`}
  <div class="panel admin-panel">${field('vodafone',t('vodafone'),pn.vodafone)}${field('instapay',t('instapay'),pn.instapay)}${field('jordan',t('jordanPay'),pn.jordan)}
  <button class="btn admin-save" onclick="savePayNums()">${t('save')}</button></div>`;
 }
@@ -380,15 +551,15 @@ function savePayNums(data){
  S.paymentNumbers={vodafone:String(d.vodafone||''),instapay:String(d.instapay||''),jordan:String(d.jordan||'')};
  save(S);renderAdmin();msg('m',t('saved'),true);return true;
 }
-function aiHtml(){
+function aiHtml(embedded){
  const u=usageStats();const models=S.api.models||{};
  const modelSelect=p=>`<label>${p[L()]} — ${t('modelFor')}</label><select id="model-${p.id}">${[['eco','modelEco'],['std','modelStd'],['strong','modelStrong']].map(m=>`<option value="${m[0]}" ${models[p.id]===m[0]?'selected':''}>${t(m[1])}</option>`).join('')}</select>`;
- return `<h2>${t('navAi')}</h2>${adminHead('aiNote')}
+ return `${embedded?`<h3 class="admin-h3">${t('navAi')}</h3><p class="admin-note">${t('aiNote')}</p>`:`<h2>${t('navAi')}</h2>${adminHead('aiNote')}`}
  <div class="panel admin-panel"><label>${t('provider')}</label>
  <select id="apiProvider"><option value="primary" ${S.api.provider!=='backup'?'selected':''}>${t('providerPrimary')}</option><option value="backup" ${S.api.provider==='backup'?'selected':''}>${t('providerBackup')}</option></select>
  <label>${t('apiKey')}</label><input id="apiKey" type="password" autocomplete="off" placeholder="${esc(S.api.masked||'••••••••')}">
  <p class="admin-note">${t('keyKeepNote')}</p>
- ${plansList().map(modelSelect).join('')}
+ ${plansList(true).map(modelSelect).join('')}
  <button class="btn admin-save" onclick="saveApi()">${t('testSave')}</button></div>
  <div class="panel admin-panel"><div class="ptop"><b>${t('aiUsage')}</b></div>
  <div class="row"><span><b>${t('usageCount')}</b></span><span class="pts">${num(u.count)}</span></div>
@@ -402,7 +573,7 @@ function saveApi(data){
  else{
    provider=document.getElementById('apiProvider').value;
    key=document.getElementById('apiKey').value.trim();
-   models={};PLANS.forEach(p=>{models[p.id]=document.getElementById('model-'+p.id).value;});
+   models={};plansList(true).forEach(p=>{const el=document.getElementById('model-'+p.id);if(el)models[p.id]=el.value;});
  }
  if(key&&key.length<8){msg('m',t('keyTestFail'),false);return false;}
  S.api.provider=provider==='backup'?'backup':'primary';
@@ -411,16 +582,35 @@ function saveApi(data){
  if(key)S.api.masked='••••'+key.slice(-4);
  save(S);renderAdmin();msg('m',t('apiOk'),true);return true;
 }
+function ownerCredHtml(){
+ const u=(S.owner&&S.owner.username)||'owner';
+ return `<div class="panel admin-panel"><div class="ptop"><b>${t('ownerLogin')}</b><span class="badge">${t('ownerRole')}</span></div>
+ <p class="admin-note">${t('credNote')}</p>
+ <label>${t('username')}</label><input id="own-username" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(u)}">
+ <label>${t('currentPass')}</label><input id="own-current" type="password" autocomplete="current-password">
+ <label>${t('newPass')}</label><input id="own-new" type="password" autocomplete="new-password">
+ <label>${t('confirmPass')}</label><input id="own-confirm" type="password" autocomplete="new-password">
+ <button class="btn admin-save" onclick="saveOwnerCred()">${t('save')}</button></div>`;
+}
+function saveOwnerCred(data){
+ const d=data||{username:document.getElementById('own-username').value.trim(),current:document.getElementById('own-current').value,newPass:document.getElementById('own-new').value,confirm:document.getElementById('own-confirm').value};
+ const username=String(d.username||'').trim(),current=String(d.current||''),newPass=String(d.newPass||''),confirm=String(d.confirm||'');
+ if(!/^[A-Za-z0-9_.-]{3,}$/.test(username)||!current||(newPass&&(newPass.length<12||newPass!==confirm))){msg('m',t('credErr'),false);return false;}
+ S.owner={username:username};save(S);renderAdmin();msg('m',t('credSaved'),true);return true;
+}
 function settingsHtml(){
  const soc=S.social||{};
  return `<h2>${t('settings')}</h2>${adminHead('settingsNote')}
+ ${ownerCredHtml()}
+ ${aiHtml(true)}
+ ${payNumsHtml(true)}
+ ${plansAdminHtml(true)}
+ ${toolsAdminHtml(true)}
+ ${videosHtml(true)}
  <div class="panel admin-panel"><div class="ptop"><b>${t('socialLinks')}</b></div>
  <label>${t('facebook')}</label><input id="soc-facebook" dir="ltr" placeholder="https://www.facebook.com/sellora.world" value="${esc(soc.facebook||'')}">
  <label>${t('instagram')}</label><input id="soc-instagram" dir="ltr" placeholder="https://www.instagram.com/sellora.world" value="${esc(soc.instagram||'')}">
- <button class="btn admin-save" onclick="saveSocial()">${t('save')}</button></div>
- <div class="panel admin-panel"><div class="ptop"><b>${t('reviewerRole')}</b></div>
- <div class="row"><span><b>${t('ownerRole')}</b><small>${t('fullAccess')}</small></span></div>
- <div class="row"><span><b>${t('reviewerRole')}</b><small>${t('paymentsOnly')}</small></span></div>
+ <button class="btn admin-save" onclick="saveSocial()">${t('save')}</button>
  <p class="admin-note">${t('reviewerNote')}</p>
  <div class="admin-actions" style="margin-top:18px"><button class="ghost" onclick="resetDemo()">${t('reset')}</button></div></div>`;
 }
