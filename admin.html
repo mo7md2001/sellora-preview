@@ -1,17 +1,11 @@
-<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=3"></head>
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=4"></head>
 <body><div id="hdr"></div><main><div class="wrap">
 
-<h1 data-t="admin"></h1><p class="sub" data-t="adminNote"></p><div class="msg" id="m" style="max-width:840px;margin:0 auto 18px"></div>
-<section style="margin-top:0"><h2 data-t="payments"></h2><div class="panel" id="payList"></div></section>
-<section><h2 data-t="manageVideos"></h2><div class="form">
-<label data-t="vTool"></label><select id="vTool"></select>
-<label data-t="vTitle"></label><input id="vTitle">
-<label data-t="vUrl"></label><input id="vUrl" placeholder="https://www.youtube.com/watch?v=...">
-<button class="btn" onclick="addVideo()" data-t="addVideo"></button></div>
-<div class="panel" id="vidList"></div></section>
-<section><h2 data-t="apiSet"></h2><div class="form">
-<label data-t="apiKey"></label><input id="apiKey" type="password" autocomplete="off">
-<label data-t="apiModel"></label><input id="apiModel">
-<button class="btn" onclick="saveApi()" data-t="testSave"></button></div></section>
+<h1 data-t="admin"></h1><p class="sub" data-t="adminNote"></p>
+<div class="msg" id="m" style="max-width:840px;margin:0 auto 18px"></div>
+<div class="admin-layout">
+<aside class="admin-sidebar" id="adminNav"></aside>
+<div class="admin-main" id="adminMain"></div>
+</div>
 
-</div></main><div id="ftr"></div><script src="assets/app.js?v=3"></script><script>initAdmin();</script></body></html>
+</div></main><div id="ftr"></div><script src="assets/app.js?v=4"></script><script>initAdmin();</script></body></html>
