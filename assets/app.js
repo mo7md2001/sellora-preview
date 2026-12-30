@@ -50,13 +50,15 @@ Object.assign(T.ar,{freePoints:'نقط التجربة المجانية',totalPoi
 Object.assign(T.en,{freePoints:'Free trial credits',totalPoints:'Total credits',usedPoints:'Credits you used',remainingPoints:'Credits left',yourActivity:'What you did',noActivity:'You have not used any tool yet',freePointsNote:'You get 50 free trial credits after your account is approved',loginFirst:'Log in first to see your account',toolNotInPlan:'This tool is not in your current plan. Upgrade to use it',growthAgree:'The Growth plan is by agreement. Contact the owner first',pendingPaymentExists:'You already have a payment waiting for review',dupReceipt:'This receipt was already sent. Upload a new one',badReceipt:'Upload a clear receipt image under 5 MB and enter a valid wallet number',confirmDelete:'Are you sure you want to delete this?',confirmReset:'Resetting wipes all demo data on this device. Are you sure?',notFound:'This page was not found',locked:'Not in your plan',pendingAccounts:'Accounts waiting for your approval',pendingAccountsLead:'New accounts that cannot log in yet. Approve to let them start, or reject. This is account approval; payment review is separate.',pendingAccountsEmpty:'No accounts are waiting right now',accountPendingMsg:'Your account was created and is waiting for the owner to approve it. You can log in as soon as she does.',accountRejectedMsg:'This account was not approved. If you think that is a mistake, contact the owner.',accountApprovedMsg:'Account approved. They can log in now',accountRejectedDone:'Account rejected. They cannot log in',emailTaken:'This email is already registered. Try logging in',wrongLogin:'Wrong email or password'});
 Object.assign(T.en,{showPass:'Show password',hidePass:'Hide password',adminSetup:'Create admin sign-in',adminSetupNote:'First time on this device: choose your username and password.',adminWrong:'Wrong username or password',adminLocked:'Too many wrong attempts. Wait a little and try again',adminShort:'Password must be at least 8 characters',adminMismatch:'Password and confirmation do not match',confirmPassShort:'Confirm password'});
 const KEY='sellora-demo-v2';
-function defState(){return{lang:'ar',theme:'light',user:null,credits:0,totalCredits:0,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},customPlans:[],deletedPlans:[],customTools:[],planTools:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},owner:{username:'owner'},subscribers:[{id:'s1',nameAr:'سارة محمد',nameEn:'Sara Mohamed',email:'a@example.com',plan:'pro',credits:420,status:'active',used:[['analysis-identity',5],['caption-generator',12],['marketing-plan',2]]},{id:'s2',nameAr:'أحمد علي',nameEn:'Ahmed Ali',email:'b@example.com',plan:'starter',credits:90,status:'active',used:[['brand-naming',3]]},{id:'s3',nameAr:'منى حسن',nameEn:'Mona Hassan',email:'c@example.com',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt',used:[['ai-assistant',2]]},{id:'s4',nameAr:'كريم سامي',nameEn:'Karim Samy',email:'d@example.com',plan:'pro',credits:575,status:'active',used:[['landing-content',4],['ad-creative',6]]}]};}
+Object.assign(T.ar,{supportWa:'كلّمنا واتساب',supportWaMsg:'أهلًا، محتاج مساعدة في منصة Sellora',supportTitle:'رقم واتساب الدعم',supportNote:'الرقم ده بيظهر للعملاء في زرار واتساب عشان يكلموكي لو محتاجين مساعدة. اكتبيه بكود الدولة، وسيبيه فاضي لو مش عايزة الزرار يظهر.',supportInvalid:'اكتبي رقم واتساب صحيح بكود الدولة',viewReceipt:'شوف صورة الإيصال',receiptSaved:'صورة الإيصال باينة عندك هنا وهتظهر في مراجعة الدفع'});
+Object.assign(T.en,{supportWa:'Chat on WhatsApp',supportWaMsg:'Hello, I need help with Sellora',supportTitle:'WhatsApp support number',supportNote:'Clients see this number on the WhatsApp button when they need help. Include the country code, or leave it empty to hide the button.',supportInvalid:'Enter a valid WhatsApp number with country code',viewReceipt:'View receipt image',receiptSaved:'Your receipt image is shown here and in payment review'});
+function defState(){return{lang:'ar',theme:'light',user:null,credits:0,totalCredits:0,plan:null,planStatus:null,history:[],payments:[{id:'demo1',customer:'Demo Customer',plan:'pro',amount:750,status:'pending',temp:30},{id:'demo2',customer:'Demo Customer',plan:'pro',amount:750,status:'approved',temp:30},{id:'demo3',customer:'Demo Customer',plan:'starter',amount:350,status:'approved',temp:30}],videos:[],api:{provider:'primary',model:'std',masked:'',models:{starter:'eco',pro:'std',growth:'strong'}},planOverrides:{},toolOverrides:{},customPlans:[],deletedPlans:[],customTools:[],planTools:{},paymentNumbers:{vodafone:'',instapay:'',jordan:''},supportWhatsapp:'',social:{facebook:'https://www.facebook.com/sellora.world',instagram:'https://www.instagram.com/sellora.world'},owner:{username:'owner'},subscribers:[{id:'s1',nameAr:'سارة محمد',nameEn:'Sara Mohamed',email:'a@example.com',plan:'pro',credits:420,status:'active',used:[['analysis-identity',5],['caption-generator',12],['marketing-plan',2]]},{id:'s2',nameAr:'أحمد علي',nameEn:'Ahmed Ali',email:'b@example.com',plan:'starter',credits:90,status:'active',used:[['brand-naming',3]]},{id:'s3',nameAr:'منى حسن',nameEn:'Mona Hassan',email:'c@example.com',plan:null,credits:12,status:'flagged',flag:'rejectedReceipt',used:[['ai-assistant',2]]},{id:'s4',nameAr:'كريم سامي',nameEn:'Karim Samy',email:'d@example.com',plan:'pro',credits:575,status:'active',used:[['landing-content',4],['ad-creative',6]]}]};}
 function normalize(s){if(!['ar','en'].includes(s.lang))s.lang='ar';if(!['light','dark'].includes(s.theme))s.theme='light';
  const d=defState(); if(s&&typeof s==='object')delete s.reviewer;s=Object.assign({},d,s&&typeof s==='object'?s:{});
  const oldApi=s.api||{};s.api=Object.assign({},d.api,oldApi);s.api.models=Object.assign({},d.api.models,oldApi.models||{});
  if(!s.api.provider)s.api.provider='primary';
  s.paymentNumbers=Object.assign({},d.paymentNumbers,s.paymentNumbers||{});
- s.social=Object.assign({},d.social,s.social||{});
+ s.social=Object.assign({},d.social,s.social||{});if(typeof s.supportWhatsapp!=='string')s.supportWhatsapp='';
  s.owner=Object.assign({},d.owner,s.owner||{}); if(!s.owner.username)s.owner.username='owner';
  s.planOverrides=s.planOverrides&&typeof s.planOverrides==='object'?s.planOverrides:{};
  s.toolOverrides=s.toolOverrides&&typeof s.toolOverrides==='object'?s.toolOverrides:{};
@@ -114,20 +116,24 @@ function header(active){
  const fb=esc((S.social||{}).facebook||'https://www.facebook.com/sellora.world'),ig=esc((S.social||{}).instagram||'https://www.instagram.com/sellora.world');
  const nav=[['index.html','home'],['tools.html','tools'],['tutorials.html','video'],['plans.html','plans']];
  return `<header><div class="wrap"><div class="hgrid">
- <a class="logo" href="index.html"><img src="sellora-logo.jpg" alt=""><span><span class="brand">Sellora</span><div class="tag">${t('tag')}</div></span></a>
+ <a class="logo" href="index.html"><img src="sellora-logo.jpg" alt="Sellora"><span><span class="brand">Sellora</span><div class="tag">${t('tag')}</div></span></a>
  <nav>${nav.map(n=>`<a href="${n[0]}" class="${active===n[1]?'on':''}">${t(n[1])}</a>`).join('')}</nav>
  <div class="actions"><a class="soc" href="${fb}" target="_blank" rel="noopener">f</a><a class="soc" href="${ig}" target="_blank" rel="noopener">◎</a><button class="ghost" id="langBtn" onclick="toggleLang()"></button><button class="ghost" id="themeBtn" onclick="toggleTheme()"></button><a class="btn" href="register.html">${t('start')}</a></div>
  </div></div></header>`;
 }
+function waDigits(v){let d=String(v||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(/^01\d{9}$/.test(d))d='20'+d.slice(1);return d;}
+function whatsappButton(){const d=waDigits(S.supportWhatsapp);if(d.length<10||d.length>15)return '';return `<a class="wa-float" href="https://wa.me/${d}?text=${encodeURIComponent(t('supportWaMsg'))}" target="_blank" rel="noopener" aria-label="${t('supportWa')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg><span>${t('supportWa')}</span></a>`;}
+let _secretTaps=0,_secretAt=0;
+function secretTap(){const now=Date.now();if(now-_secretAt>3000)_secretTaps=0;_secretAt=now;_secretTaps++;if(_secretTaps>=5){_secretTaps=0;location.href='admin-login.html';}}
 function footer(){
  const fb=esc((S.social||{}).facebook||'https://www.facebook.com/sellora.world'),ig=esc((S.social||{}).instagram||'https://www.instagram.com/sellora.world');
  return `<footer><div class="wrap"><div class="fgrid">
- <div><div class="flogo"><img src="sellora-logo.jpg" alt=""><span class="brand">Sellora</span></div><p>${t('aboutTxt')}</p><div class="social"><a href="${fb}" target="_blank" rel="noopener">f</a><a href="${ig}" target="_blank" rel="noopener">◎</a></div></div>
+ <div><div class="flogo"><img src="sellora-logo.jpg" alt="Sellora"><span class="brand">Sellora</span></div><p>${t('aboutTxt')}</p><div class="social"><a href="${fb}" target="_blank" rel="noopener">f</a><a href="${ig}" target="_blank" rel="noopener">◎</a></div></div>
  <div><b>${t('quick')}</b><ul><li><a href="index.html">${t('home')}</a></li><li><a href="tools.html">${t('tools')}</a></li><li><a href="tutorials.html">${t('tutorials')}</a></li><li><a href="dashboard.html">${t('dash')}</a></li></ul></div>
  <div><b>${t('plans')}</b><ul>${plansList().map(p=>`<li><a href="checkout.html?plan=${p.id}"><span class="fp-name">${esc(p[L()])}</span><span class="fp-price">${p.price?num(p.price)+' '+t('egp'):t('agree')}</span></a></li>`).join('')}</ul></div>
- <div><b>${t('follow')}</b><ul><li><a href="${fb}" target="_blank" rel="noopener">${t('facebook')}</a></li><li><a href="${ig}" target="_blank" rel="noopener">${t('instagram')}</a></li><li><a href="account.html">${t('account')}</a></li><li><a href="admin-login.html">${t('adminEntry')}</a></li></ul></div>
- </div><div class="copy">Sellora © 2026 — ${t('rights')}</div></div></footer>
- <div class="bottomnav"><a href="index.html">${t('home')}</a><a href="tools.html">${t('tools')}</a><a href="plans.html">${t('plans')}</a><a href="account.html">${t('account')}</a></div>`;
+ <div><b>${t('follow')}</b><ul><li><a href="${fb}" target="_blank" rel="noopener">${t('facebook')}</a></li><li><a href="${ig}" target="_blank" rel="noopener">${t('instagram')}</a></li><li><a href="account.html">${t('account')}</a></li></ul></div>
+ </div><div class="copy" onclick="secretTap()">Sellora © 2026 — ${t('rights')}</div></div></footer>
+ <div class="bottomnav"><a href="index.html">${t('home')}</a><a href="tools.html">${t('tools')}</a><a href="plans.html">${t('plans')}</a><a href="account.html">${t('account')}</a></div>${whatsappButton()}`;
 }
 function chrome(active){const h=document.getElementById('hdr'),f=document.getElementById('ftr');if(h)h.innerHTML=header(active);if(f)f.innerHTML=footer();applyChrome();}
 function toolCard(x){const locked=S.user&&!allowedTool(x.id);return `<a class="card" href="tool.html?id=${x.id}"><span class="icon">${x.icon}</span><b>${esc(x[L()][0])}</b><p>${esc(x[L()][1])}</p><span class="pts">${num(x.cost)} ${t('pts')}${locked?' · '+t('locked'):''}</span></a>`;}
@@ -216,7 +222,9 @@ function initCheckout(){
  const pn=S.paymentNumbers||{};const lines=[['vodafone',pn.vodafone],['instapay',pn.instapay],['jordanPay',pn.jordan]].filter(x=>x[1]);
  document.getElementById('sum').innerHTML=`<b>${esc(p[L()])}</b> — ${p.price?num(p.price)+' '+t('egp')+' '+t('per'):t('agree')} · ${num(p.credits)} ${t('planCredits')}`+(lines.length?'<br>'+lines.map(x=>esc(t(x[0]))+': <b dir="ltr">'+esc(x[1])+'</b>').join('<br>'):'');
 }
-function checkoutSubmit(){
+function receiptPreview(input){const f=input.files&&input.files[0];const box=document.getElementById('receiptPreview');if(!box)return;if(!f){box.innerHTML='';return;}const url=URL.createObjectURL(f);box.innerHTML=`<img class="receipt-img" src="${url}" alt=""><p class="small">${t('receiptSaved')}</p>`;}
+function receiptDataUrl(file){return new Promise(res=>{try{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{try{const scale=Math.min(1,1200/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82));}catch(e){res('');}};img.onerror=()=>res('');img.src=url;}catch(e){res('');}});}
+async function checkoutSubmit(){
  if(!S.user||!currentAccount()||currentAccount().approvalStatus!=='approved'){msg('m',t('loginFirst'),false);return false;}
  if(!window._plan||!window._plan.price){msg('m',t('growthAgree'),false);return false;}
  if(S.payments.some(p=>p.status==='pending'&&p.email===S.user.email)){msg('m',t('pendingPaymentExists'),false);return false;}
@@ -226,7 +234,7 @@ function checkoutSubmit(){
  const fp=[file.name,file.size,file.lastModified||0].join('|');
  if(S.payments.some(p=>p.email===S.user.email&&p.receiptFp===fp)){msg('m',t('dupReceipt'),false);return;}
  const p=window._plan;
- S.payments.push({id:'p'+Date.now(),customer:S.user.name,email:S.user.email,sender:sender,receiptName:file.name,receiptFp:fp,date:new Date().toISOString().slice(0,10),plan:p.id,amount:p.price,status:'pending',temp:30});
+ const receiptImg=await receiptDataUrl(file);S.payments.push({id:'p'+Date.now(),customer:S.user.name,email:S.user.email,sender:sender,receiptName:file.name,receiptImg:receiptImg,receiptFp:fp,date:new Date().toISOString().slice(0,10),plan:p.id,amount:p.price,status:'pending',temp:30});
  S.plan=p.id;S.planStatus='pending';S.credits+=30;S.totalCredits=(Number(S.totalCredits)||0)+30;syncAccount();save(S);
  msg('m',t('tempOk'),true);
  document.getElementById('goDash').style.display='inline-flex';
@@ -285,7 +293,7 @@ function renderAdmin(){
 }
 function paymentRow(p,actions){
  const st=p.status==='approved'?t('stApproved'):p.status==='rejected'?t('stRejected'):t('stPending');
- return `<div class="row"><span><b>${esc(custName(p.customer))}</b><small>${esc(plan(p.plan)[L()])} · ${num(p.amount)} ${t('egp')}${p.sender?' · '+esc(p.sender):''}${p.receiptName?' · '+esc(p.receiptName):''}${p.date?' · '+esc(p.date):''}</small></span><span class="admin-actions">${actions?`<button class="btn" onclick="decide('${p.id}',true)">${t('approve')}</button><button class="ghost" onclick="decide('${p.id}',false)">${t('reject')}</button>`:`<span class="badge">${st}</span>`}</span></div>`;
+ return `<div class="row">${p.receiptImg?`<a href="${p.receiptImg}" target="_blank" rel="noopener" title="${t('viewReceipt')}"><img class="receipt-thumb" src="${p.receiptImg}" alt="${t('viewReceipt')}"></a>`:''}<span><b>${esc(custName(p.customer))}</b><small>${esc(plan(p.plan)[L()])} · ${num(p.amount)} ${t('egp')}${p.sender?' · '+esc(p.sender):''}${p.receiptName?' · '+esc(p.receiptName):''}${p.date?' · '+esc(p.date):''}</small></span><span class="admin-actions">${actions?`<button class="btn" onclick="decide('${p.id}',true)">${t('approve')}</button><button class="ghost" onclick="decide('${p.id}',false)">${t('reject')}</button>`:`<span class="badge">${st}</span>`}</span></div>`;
 }
 function overviewHtml(){
  const revenue=S.payments.filter(p=>p.status==='approved').reduce((a,p)=>a+(Number(p.amount)||0),0);
@@ -672,14 +680,15 @@ function settingsHtml(){
  <div class="panel admin-panel"><div class="ptop"><b>${t('socialLinks')}</b></div>
  <label>${t('facebook')}</label><input id="soc-facebook" dir="ltr" placeholder="https://www.facebook.com/sellora.world" value="${esc(soc.facebook||'')}">
  <label>${t('instagram')}</label><input id="soc-instagram" dir="ltr" placeholder="https://www.instagram.com/sellora.world" value="${esc(soc.instagram||'')}">
+ <label>${t('supportTitle')}</label><input id="soc-whatsapp" dir="ltr" inputmode="tel" placeholder="+20..." value="${esc(S.supportWhatsapp||'')}"><p class="admin-note">${t('supportNote')}</p>
  <button class="btn admin-save" onclick="saveSocial()">${t('save')}</button></div>
  <div class="panel admin-panel">${links.map(x=>`<div class="row"><span><b>${t(x[1])}</b></span><button class="ghost" onclick="showAdmin('${x[0]}')">${t('viewUser')}</button></div>`).join('')}
  <div class="admin-actions" style="margin-top:18px"><button class="ghost" onclick="resetDemo()">${t('reset')}</button></div></div>`;
 }
 function saveSocial(data){
- const d=data||{facebook:document.getElementById('soc-facebook').value.trim(),instagram:document.getElementById('soc-instagram').value.trim()};
+ const d=data||{facebook:document.getElementById('soc-facebook').value.trim(),instagram:document.getElementById('soc-instagram').value.trim(),whatsapp:document.getElementById('soc-whatsapp').value.trim()};
  const fb=String(d.facebook||''),ig=String(d.instagram||'');
- if((fb&&!/^https:\/\//.test(fb))||(ig&&!/^https:\/\//.test(ig))){msg('m',t('invalidUrl'),false);return false;}
+ if((fb&&!/^https:\/\//.test(fb))||(ig&&!/^https:\/\//.test(ig))){msg('m',t('invalidUrl'),false);return false;}const wa=String(d.whatsapp||'').trim();if(wa&&(waDigits(wa).length<10||waDigits(wa).length>15)){msg('m',t('supportInvalid'),false);return false;}S.supportWhatsapp=wa;
  S.social={facebook:fb||'https://www.facebook.com/sellora.world',instagram:ig||'https://www.instagram.com/sellora.world'};
  save(S);chrome('');renderAdmin();msg('m',t('saved'),true);return true;
 }

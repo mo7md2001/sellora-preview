@@ -1,11 +1,11 @@
-<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=13"></head>
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkout — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=14"></head>
 <body><div id="hdr"></div><main><div class="wrap">
 
 <h1 data-t="payTitle"></h1><p class="sub" data-t="payNote"></p>
 <div class="form"><p class="center" id="sum"></p>
 <label data-t="sender"></label><input id="sender" inputmode="tel">
-<label data-t="receipt"></label><input id="receipt" type="file" accept="image/*">
+<label data-t="receipt"></label><input id="receipt" type="file" accept="image/*" onchange="receiptPreview(this)"><div id="receiptPreview"></div>
 <button class="btn" onclick="checkoutSubmit()" data-t="sendReceipt"></button><div class="msg" id="m"></div>
 <div class="cta"><a class="btn" id="goDash" href="dashboard.html" style="display:none" data-t="goDash"></a></div></div>
 
-</div></main><div id="ftr"></div><script src="assets/app.js?v=13"></script><script>initCheckout();</script></body></html>
+</div></main><div id="ftr"></div><script src="assets/app.js?v=14"></script><script>initCheckout();</script></body></html>
