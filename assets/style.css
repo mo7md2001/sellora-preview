@@ -201,3 +201,24 @@ input,select,textarea{min-width:0}
 .social a.wa-soc svg{width:20px;height:20px;fill:#fff}
 
 a.soc:visited{color:var(--blue)}.social a:visited{color:#fff}a.wa-float:visited{color:#fff}
+
+/* video parity: admin sections, locked tools, results, onboarding */
+.locked-card{opacity:.75}
+.locked-card .pts{color:#B45309}
+html[data-theme=dark] .locked-card .pts{color:#FBBF24}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result-actions .btn,.result-actions .ghost{flex:1 1 160px}
+.tool-extra{border-top:1px solid var(--line);margin-top:18px;padding-top:6px}
+#onboardingBox .row{margin-top:8px;padding:11px 15px}
+.admin-main select,.admin-main input[type=date],.admin-main input[type=time]{min-height:46px}
+.admin-main input[type=color]{height:52px;padding:6px;cursor:pointer}
+.admin-actions input{min-width:140px;flex:1}
+#br-logo-preview img{max-width:180px}
+@media(max-width:820px){
+ .admin-sidebar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .admin-nav{min-height:48px;display:flex;align-items:center;justify-content:center}
+ .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-stat{padding:16px 8px}
+ .admin-stat .stat{font-size:22px;overflow-wrap:break-word}
+}
+@media(max-width:380px){.admin-nav{font-size:12.5px;padding:10px 2px}}
