@@ -222,3 +222,45 @@ html[data-theme=dark] .locked-card .pts{color:#FBBF24}
  .admin-stat .stat{font-size:22px;overflow-wrap:break-word}
 }
 @media(max-width:380px){.admin-nav{font-size:12.5px;padding:10px 2px}}
+
+/* Micro-interactions (reel list, Sellora blue identity, sparing) */
+:root{--mx-blue:var(--blue,var(--primary,#0066E6));--mx-soft:var(--soft,var(--primary-soft,#E8F1FE));--mx-ease:cubic-bezier(.34,1.56,.64,1)}
+.btn,.ghost,.btn-ghost,.toggle{transition:transform .18s var(--mx-ease),filter .2s,border-color .2s,color .2s,background .2s}
+.btn:active,.ghost:active,.btn-ghost:active,.toggle:active{transform:scale(.97,.93)}
+input[type=checkbox].mx-toggle{transition:transform .22s var(--mx-ease)}
+input[type=checkbox].mx-toggle.mx-squash{animation:mxSquash .38s var(--mx-ease)}
+@keyframes mxSquash{0%{transform:scale(1,1)}35%{transform:scale(1.25,.72)}65%{transform:scale(.88,1.18)}100%{transform:scale(1,1)}}
+.mx-magnetic{will-change:transform}
+.mx-pill-wrap{position:relative}
+.mx-pill{position:absolute;z-index:0;background:var(--mx-soft);border:1px solid var(--line);border-radius:11px;transition:transform .38s var(--mx-ease),width .38s var(--mx-ease),height .38s var(--mx-ease),opacity .2s;pointer-events:none}
+.mx-pill-wrap>*{position:relative;z-index:1}
+.mx-pill-wrap .admin-nav.on,.mx-pill-wrap a.active{background:transparent;border-color:transparent}
+.mx-hold{position:relative;overflow:hidden;isolation:isolate}
+.mx-hold::after{content:"";position:absolute;inset:0;background:rgba(220,38,38,.28);transform:scaleX(0);transform-origin:left;z-index:-1}
+html[dir=rtl] .mx-hold::after{transform-origin:right}
+.mx-hold.mx-holding::after{transform:scaleX(1);transition:transform .9s linear}
+.mx-progress{position:relative;overflow:hidden;pointer-events:none;opacity:.92}
+.mx-progress::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:4px;width:38%;background:rgba(255,255,255,.9);border-radius:99px;animation:mxProg 1s ease-in-out infinite}
+@keyframes mxProg{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+html[dir=rtl] .mx-progress::after{animation-name:mxProgR}
+@keyframes mxProgR{0%{transform:translateX(110%)}100%{transform:translateX(-280%)}}
+.mx-skeleton{position:relative}
+.mx-skeleton::before{content:"";position:absolute;inset:0;z-index:5;border-radius:16px;background:linear-gradient(100deg,var(--mx-soft) 40%,var(--surface,#fff) 50%,var(--mx-soft) 60%);background-size:220% 100%;animation:mxShimmer .7s linear infinite;opacity:.92}
+@keyframes mxShimmer{to{background-position:-220% 0}}
+.mx-search{transition:max-width .35s var(--mx-ease),box-shadow .25s,border-color .25s;max-width:320px}
+.mx-search:focus{max-width:520px;border-color:var(--mx-blue);box-shadow:0 0 0 3px var(--mx-soft);outline:none}
+@media(max-width:700px){.mx-search,.mx-search:focus{max-width:100%}}
+details.mx-origin{transform-origin:var(--mx-ox,50%) var(--mx-oy,0)}
+details.mx-origin[open]{animation:mxOrigin .32s var(--mx-ease)}
+@keyframes mxOrigin{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.mx-tilt{will-change:transform;transition:transform .25s ease,box-shadow .3s}
+.mx-hearts{display:flex;gap:6px;align-items:center;margin:8px 0 4px}
+.mx-heart{width:42px;height:42px;border:1px solid var(--line);background:var(--surface,#fff);border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:transform .2s var(--mx-ease),border-color .2s}
+.mx-heart svg{width:24px;height:24px}
+.mx-heart .mx-heart-bg{fill:var(--mx-soft);stroke:var(--mx-blue);stroke-width:1.6}
+.mx-heart .mx-heart-fill{fill:var(--mx-blue);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--mx-ease)}
+.mx-heart.on{border-color:var(--mx-blue)}
+.mx-heart.on .mx-heart-fill{clip-path:inset(0 0 0 0)}
+.mx-heart:active{transform:scale(.9,1.08)}
+.mx-heart:focus-visible,.mx-hold:focus-visible{outline:3px solid var(--mx-soft);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.mx-pill,.mx-search,.mx-heart .mx-heart-fill{transition:none!important}.mx-skeleton::before,.mx-progress::after,input[type=checkbox].mx-toggle.mx-squash,details.mx-origin[open]{animation:none!important}.btn:active,.ghost:active,.btn-ghost:active,.toggle:active,.mx-heart:active{transform:none}}
