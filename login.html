@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=24"></head>
+<!DOCTYPE html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login — Sellora</title><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=25"></head>
 <body><div id="hdr"></div><main><div class="wrap">
 
 <h1 data-t="loginTitle"></h1><p class="sub" data-t="demo"></p>
 <div class="form"><label data-t="emailOrUser"></label><input id="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
 <label data-t="pass"></label><span class="pw-wrap"><input id="pass" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')authSubmit('login')"><button type="button" class="pw-eye" aria-label="Show password" onclick="togglePass('pass',this)">👁</button></span>
 <button class="btn" onclick="authSubmit('login')" data-t="login"></button><div class="msg" id="m"></div>
-<p class="note"><a href="register.html" data-t="noAcc"></a></p></div>
+<p class="note"><a href="register.html" data-t="noAcc"></a></p></div><div id="ownerSetup"></div>
 
-</div></main><div id="ftr"></div><script src="assets/app.js?v=24"></script><script>chrome('');</script></body></html>
+</div></main><div id="ftr"></div><script src="assets/app.js?v=25"></script><script>initLogin();</script></body></html>

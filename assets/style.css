@@ -264,3 +264,42 @@ details.mx-origin[open]{animation:mxOrigin .32s var(--mx-ease)}
 .mx-heart:active{transform:scale(.9,1.08)}
 .mx-heart:focus-visible,.mx-hold:focus-visible{outline:3px solid var(--mx-soft);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.mx-pill,.mx-search,.mx-heart .mx-heart-fill{transition:none!important}.mx-skeleton::before,.mx-progress::after,input[type=checkbox].mx-toggle.mx-squash,details.mx-origin[open]{animation:none!important}.btn:active,.ghost:active,.btn-ghost:active,.toggle:active,.mx-heart:active{transform:none}}
+
+/* Premium polish: expensive, calm, clear — Sellora blue identity */
+:root{--ease-premium:cubic-bezier(.22,1,.36,1)}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+main .wrap>*{animation:riseIn .7s var(--ease-premium) both}
+main .wrap>*:nth-child(2){animation-delay:.07s}
+main .wrap>*:nth-child(3){animation-delay:.14s}
+main .wrap>*:nth-child(4){animation-delay:.21s}
+main .wrap>*:nth-child(n+5){animation-delay:.28s}
+.grid3>.card,.grid2>.card,.admin-stats>.card,.admin-grid>.card{animation:riseIn .65s var(--ease-premium) both}
+.grid3>.card:nth-child(2),.admin-stats>.card:nth-child(2){animation-delay:.08s}
+.grid3>.card:nth-child(3),.admin-stats>.card:nth-child(3){animation-delay:.16s}
+.admin-stats>.card:nth-child(4){animation-delay:.24s}
+h1 .a{background:linear-gradient(90deg,var(--blue),var(--sky),var(--blue));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineText 5s ease-in-out infinite}
+@keyframes shineText{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.btn{position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,102,230,.22)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease-premium);pointer-events:none}
+.btn:hover::after{transform:translateX(120%)}
+html[dir=rtl] .btn::after{transform:translateX(120%)}
+html[dir=rtl] .btn:hover::after{transform:translateX(-120%)}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;inset-inline:18%;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--blue),var(--sky),transparent);opacity:0;transform:scaleX(.4);transition:.45s var(--ease-premium)}
+.card:hover::before{opacity:1;transform:scaleX(1)}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(11,31,58,.13);border-color:rgba(0,102,230,.35)}
+.panel,.form{box-shadow:0 24px 60px rgba(11,31,58,.10)}
+input,select,textarea{transition:border-color .25s,box-shadow .25s,background .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--soft)}
+.stat{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.admin-stat{border-top:3px solid var(--soft)}
+.admin-stat:hover{border-top-color:var(--blue)}
+.owner-first{margin-top:22px;border:2px solid rgba(0,102,230,.35);background:linear-gradient(180deg,var(--soft),var(--surface) 55%)}
+.owner-first h2{font-size:21px}
+.owner-first .sub{margin-bottom:6px;font-size:14.5px}
+header{backdrop-filter:saturate(1.4) blur(10px);background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.logo img{box-shadow:0 8px 20px rgba(0,102,230,.25);transition:transform .35s var(--ease-premium)}
+.logo:hover img{transform:scale(1.05) rotate(-2deg)}
+.bottomnav a{transition:color .25s,transform .25s var(--ease-premium)}
+.bottomnav a:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){main .wrap>*,.grid3>.card,.grid2>.card,.admin-stats>.card,.admin-grid>.card,h1 .a{animation:none!important}.btn::after{display:none}}
